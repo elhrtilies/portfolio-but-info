@@ -148,7 +148,7 @@ export const projects: Project[] = [
     context: [
       "La Nuit de l'Info 2026 (3 et 4 décembre) donnait une nuit aux équipes pour livrer une application web complète.",
       "Le sujet national était proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
-      "Nous avons aussi traité trois défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA) et Getlink (application utilisable hors ligne, synchronisée au retour du réseau).",
+      "Nous avons aussi traité quatre défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA), Getlink (application utilisable hors ligne, synchronisée au retour du réseau) et GreenSkill (un skill pour Claude qui repère et corrige le code trop gourmand).",
     ],
     role: [
       "Avec mon équipe, j'ai intégré les différents spots de surf dans l'application.",
