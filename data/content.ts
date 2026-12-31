@@ -81,9 +81,11 @@ export type Project = {
   meta: string;
   context: string[];
   role: string | null;
+  contributions?: { title: string; text: string; tags: string[] }[]; // my own tasks; features then holds the team's work
   features: string[];
   learnings: string[];
   stack: string[];
+  tools?: { group: string; items: string[] }[]; // detailed stack, shown as its own section
   images: { src: string; alt: string; caption?: string; w?: number; h?: number }[]; // w/h default to 1920x1080
   links: { label: string; href: string }[];
 };
@@ -166,33 +168,69 @@ export const projects: Project[] = [
     slug: "plateforme-ctf",
     domain: "systemes",
     title: "Plateforme CTF",
-    summary: "« Opération Dernier Souffle » : une compétition de sécurité déployée sous Docker.",
-    problem: "Faire jouer une compétition de sécurité informatique à de vrais joueurs, sur un serveur Linux, avec connexion par compte Discord.",
-    architecture: "CTFd sous Docker Compose, derrière Nginx en reverse proxy. MariaDB pour les données, Redis pour le cache, OAuth2 Discord par plugin.",
-    flow: { steps: ["Joueur", "Nginx", "CTFd", "MariaDB · Redis"], note: "Connexion par Discord (OAuth2, via un plugin). L'ensemble tourne sous Docker Compose." },
-    meta: "SAÉ 3.01, en groupe · 2026",
+    summary: "« Opération Dernier Souffle » : une compétition de cybersécurité scénarisée, où chaque défi résolu aide à relancer une station spatiale en détresse.",
+    problem: "Proposer à des joueurs une compétition de cybersécurité accessible et immersive, sur une plateforme en ligne qui héberge aussi les services à attaquer.",
+    architecture: "CTFd sous Docker Compose, derrière Nginx en reverse proxy, avec MariaDB et Redis. Chaque défi web a son propre conteneur et son port.",
+    flow: { steps: ["Joueur", "Nginx", "CTFd", "MariaDB · Redis"], note: "Connexion possible avec un compte Discord (OAuth2, via un plugin)." },
+    meta: "SAÉ 3.01, équipe de 5 · 2026",
     context: [
-      "Projet universitaire (SAÉ 3.01) réalisé en groupe.",
-      "Déployer une plateforme de CTF (compétition de sécurité informatique) sur un serveur Linux, utilisable par des joueurs.",
+      "Un CTF (Capture The Flag) est une compétition de cybersécurité : chaque défi cache un « flag », un code secret que les équipes doivent retrouver pour marquer des points.",
+      "Pour cette SAÉ, notre équipe de cinq étudiants devait livrer une plateforme complète : le site, les défis et l'histoire qui les relie. L'action se passe en 2087, à bord de la station ARCHE. Son IA, ÉLIA, a été corrompue par une voix nommée NULL, et chaque flag retrouvé aide à remettre un module en marche.",
     ],
-    role: "J'ai participé à ce projet de groupe consacré au déploiement d'une plateforme CTF sur un serveur Linux. La solution collective utilise CTFd sous Docker Compose, Nginx en reverse proxy, MariaDB, Redis et une authentification Discord par OAuth2.",
+    role: "Dans l'équipe, j'ai travaillé sur la création de défis, leur déploiement sous Docker, le scénario, l'esthétique du site et la personnalisation de CTFd.",
+    contributions: [
+      {
+        title: "Création de défis",
+        text: "J'ai participé à la conception et à la production de défis de plusieurs catégories. J'ai par exemple créé « Fréquence Fantôme », une capture réseau à analyser, générée par un script Python, et « La mémoire d'ÉLIA », une application web volontairement vulnérable. Chaque défi a son énoncé en français et en anglais, ses indices et sa solution rédigée.",
+        tags: ["Réseau", "Web", "Stéganographie", "Python"],
+      },
+      {
+        title: "Déploiement Docker",
+        text: "J'ai participé au déploiement des défis et à la configuration de leurs ports : un conteneur et un port par service, pour les isoler les uns des autres. Pour « La mémoire d'ÉLIA », j'ai écrit le Dockerfile, avec un utilisateur sans droits root, et ajouté le service au script de déploiement de l'équipe.",
+        tags: ["Conteneurisation", "Dockerfile", "Exposition de ports"],
+      },
+      {
+        title: "Création du lore",
+        text: "J'ai participé à l'écriture de l'univers et à son intégration dans le jeu : les énoncés suivent l'histoire, les indices sont donnés par le robot PIXEL, et les personnages réagissent aux résolutions par des messages Discord.",
+        tags: ["Scénario", "Textes FR / EN", "Discord"],
+      },
+      {
+        title: "Direction esthétique",
+        text: "J'ai participé à l'identité visuelle du site. J'ai travaillé sur le thème « Hublot » : la station vue à travers une vitre, avec un effet de profondeur à la souris, et un décor propre à chaque module. Les décors ont été générés avec Gemini, puis découpés et optimisés en WebP.",
+        tags: ["Interface", "Animations CSS", "Responsive"],
+      },
+      {
+        title: "Personnalisation de CTFd",
+        text: "J'ai participé à l'adaptation de CTFd à notre scénario : nouvel accueil, filtre des défis par module, progression de l'équipe et décor qui se rallume quand un module est terminé. J'ai aussi corrigé un bug d'affichage qui empêchait de fermer la fenêtre d'un défi.",
+        tags: ["HTML", "CSS", "JavaScript", "API REST de CTFd"],
+      },
+    ],
     features: [
-      "CTFd déployé sur un serveur Linux avec Docker Compose.",
-      "Nginx en reverse proxy devant l'application, MariaDB pour les données, Redis pour le cache.",
-      "Connexion des joueurs avec leur compte Discord (OAuth2) grâce à un plugin.",
+      "Une plateforme CTFd en ligne sur un serveur Linux, déployée avec Docker Compose.",
+      "Une quarantaine de défis en français et en anglais, répartis dans cinq modules qui s'ouvrent au fil de l'histoire : web, réseau, cryptographie, OSINT, rétro-ingénierie, programmation, droit.",
+      "Des plugins intégrés à CTFd : connexion avec Discord, notifications, statistiques et administration en français.",
+      "Un travail collaboratif sur GitLab : une branche par évolution, relue en merge request.",
     ],
     learnings: [
-      "Comprendre l'intérêt de Docker Compose pour décrire plusieurs services et lancer une plateforme composée de dépendances distinctes.",
-      "Identifier le rôle d'un reverse proxy comme Nginx dans l'accès à une application hébergée sur un serveur Linux.",
-      "Distinguer les responsabilités de la base relationnelle MariaDB et du cache Redis dans l'architecture présentée.",
-      "Comprendre le principe d'une authentification déléguée avec OAuth2 et un fournisseur externe comme Discord.",
-      "Prendre en compte les contraintes d'exploitation d'une plateforme destinée à être utilisée par plusieurs participants.",
+      "Conteneuriser un service et l'exposer sur son propre port, sans perturber ceux qui tournent à côté.",
+      "Concevoir un défi, c'est penser à la fois à la faille, au parcours du joueur, aux indices et à la solution.",
+      "Situer le rôle de chaque service d'une architecture : reverse proxy Nginx, base MariaDB, cache Redis.",
+      "Tester les éléments interactifs quand on modifie un thème, et pas seulement son apparence.",
+      "Avancer à cinq sur un même dépôt sans écraser le travail des autres.",
     ],
-    stack: ["Docker", "Docker Compose", "Linux", "Nginx", "MariaDB", "Redis", "OAuth2"],
+    stack: ["Docker", "CTFd", "Linux", "Nginx", "Python", "JavaScript", "MariaDB", "Redis"],
+    tools: [
+      { group: "Déploiement", items: ["Docker", "Docker Compose", "Linux", "Nginx", "Bash"] },
+      { group: "Plateforme", items: ["CTFd", "MariaDB", "Redis", "OAuth2 Discord"] },
+      { group: "Défis", items: ["Python", "Flask", "SQL", "ctfcli"] },
+      { group: "Interface et suivi", items: ["HTML", "CSS", "JavaScript", "GitLab", "Trello"] },
+    ],
     images: [
-      { src: "/projets/ctf-accueil.webp", alt: "Page d'accueil de la plateforme CTF Opération Dernier Souffle avec son compte à rebours", caption: "L'accueil identifie la compétition et son calendrier : la plateforme est présentée comme un service destiné aux joueurs." },
-      { src: "/projets/ctf-connexion.webp", alt: "Page de connexion de la plateforme avec le bouton Se connecter avec Discord", caption: "L'écran de connexion montre le parcours d'authentification externe par Discord (OAuth2)." },
-      { src: "/projets/ctf-challenges.webp", alt: "Liste des challenges de la plateforme, classés par module", caption: "La liste des challenges montre l'organisation des épreuves proposées aux participants." },
+      { src: "/projets/ctf-accueil.webp", alt: "Accueil du CTF Opération Dernier Souffle : la station ARCHE et la Terre vues à travers un hublot, avec un compte à rebours", caption: "L'accueil plonge le joueur à bord de la station : le temps restant devient une réserve d'oxygène." },
+      { src: "/projets/ctf-challenges.webp", alt: "Page Défis filtrée sur le module Cœur d'ÉLIA, avec les défis web, leurs points et la progression par module", caption: "La page Défis : filtre par module, progression de l'équipe et décor propre à chaque salle.", w: 1896, h: 1066 },
+      { src: "/projets/ctf-defi.webp", alt: "Fenêtre du défi Fréquence Fantôme avec son énoncé, son niveau et ses points", caption: "« Fréquence Fantôme », un défi réseau que j'ai créé. L'énoncé fait avancer l'histoire.", w: 1822, h: 1025 },
+      { src: "/projets/ctf-modules.webp", alt: "État des cinq modules de la station, dernière transmission d'ÉLIA et briefing des joueurs", caption: "L'état des cinq modules et la transmission d'ÉLIA : le lore sert aussi à expliquer les règles.", w: 1849, h: 1040 },
+      { src: "/projets/ctf-conteneur.webp", alt: "Console web du défi La mémoire d'ÉLIA, servie par son propre conteneur Docker", caption: "« La mémoire d'ÉLIA », un défi web que j'ai créé : l'application tourne dans son propre conteneur, sur un port dédié.", w: 1280, h: 720 },
     ],
     links: [],
   },

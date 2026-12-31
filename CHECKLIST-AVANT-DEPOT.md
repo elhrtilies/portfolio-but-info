@@ -5,7 +5,6 @@ Le site a été enrichi à partir des informations déjà présentes dans le pro
 ## À confirmer dans les fiches projets
 
 - **SWELL – Nuit de l'Info :** remplacer la phrase générale sur le travail en équipe par 2 à 4 actions que tu as personnellement réalisées (ex. page ou composant développé, gestion d'un bug, tests, synchronisation, documentation). Ne garder que ce qui est exact.
-- **Plateforme CTF :** préciser si tu as pris en charge Docker Compose, Nginx, MariaDB, Redis, le serveur Linux, OAuth2, les tests ou la documentation. Distinguer tes actions de celles des autres membres.
 - **Controverse environnementale :** nommer les parties réellement prises en charge : recherches, bibliographie, frise, analyse PESTEL, rédaction ou intégration du site.
 
 ## LinkedIn – condition d'évaluation du semestre

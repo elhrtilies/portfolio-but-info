@@ -16,7 +16,7 @@
 
 ## Éléments à compléter avec tes informations réelles
 
-- Préciser tes tâches exactes sur SWELL, la plateforme CTF et la controverse environnementale. Les formulations actuelles restent volontairement générales pour ne pas t'attribuer le travail d'un coéquipier.
+- Préciser tes tâches exactes sur SWELL et la controverse environnementale. Les formulations actuelles restent volontairement générales pour ne pas t'attribuer le travail d'un coéquipier.
 - Ajouter deux activités réelles sur LinkedIn pendant le semestre : par exemple un post sur un projet et un commentaire ou une réaction pertinente.
 - Vérifier que ton profil LinkedIn est complet.
 - Ajouter des dépôts GitHub publics et documentés lorsque les règles de tes projets l'autorisent.
