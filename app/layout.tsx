@@ -12,7 +12,7 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" }
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ilies346.github.io"),
+  metadataBase: new URL("https://portfolio-ilies.vercel.app"),
   title: { default: `${profile.name}, ${profile.title}`, template: `%s | ${profile.name}` },
   description: profile.heroText,
   openGraph: { type: "website", locale: "fr_FR", images: [profile.heroImage.src] },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${geist.variable} ${grotesk.variable} ${jetbrains.variable}`}>
+    <html suppressHydrationWarning lang="fr" className={`${geist.variable} ${grotesk.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

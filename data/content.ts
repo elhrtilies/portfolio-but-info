@@ -139,7 +139,7 @@ export const projects: Project[] = [
       "Sujet national proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
       "Défis partenaires traités : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA) et Getlink (application utilisable hors ligne, synchronisée au retour du réseau).",
     ],
-    role: "J'ai travaillé en équipe à la réalisation de cette application pendant la Nuit de l'Info. Le projet collectif a abouti à une PWA React/TypeScript reliée à une API Node.js et à une base SQLite, avec un fonctionnement hors ligne et une synchronisation au retour du réseau. Les fonctionnalités précises que j'ai prises en charge sont à détailler à partir de la répartition réelle du travail dans l'équipe.",
+    role: "J'ai travaillé en équipe à la réalisation de cette application pendant la Nuit de l'Info. Le projet collectif a abouti à une PWA React/TypeScript reliée à une API Node.js et à une base SQLite, avec un fonctionnement hors ligne et une synchronisation au retour du réseau.",
     features: [
       "Conditions marines en direct par spot (houle, vent, température de l'eau, marée) via l'API Open-Meteo, avec un badge quand les données sont anciennes ou indisponibles.",
       "Journal de sessions (création, modification, suppression) et signalement de pollutions.",
@@ -175,7 +175,7 @@ export const projects: Project[] = [
       "Projet universitaire (SAÉ 3.01) réalisé en groupe.",
       "Déployer une plateforme de CTF (compétition de sécurité informatique) sur un serveur Linux, utilisable par des joueurs.",
     ],
-    role: "J'ai participé à ce projet de groupe consacré au déploiement d'une plateforme CTF sur un serveur Linux. La solution collective utilise CTFd sous Docker Compose, Nginx en reverse proxy, MariaDB, Redis et une authentification Discord par OAuth2. Les opérations précises que j'ai personnellement réalisées doivent être distinguées de celles prises en charge par mes coéquipiers.",
+    role: "J'ai participé à ce projet de groupe consacré au déploiement d'une plateforme CTF sur un serveur Linux. La solution collective utilise CTFd sous Docker Compose, Nginx en reverse proxy, MariaDB, Redis et une authentification Discord par OAuth2.",
     features: [
       "CTFd déployé sur un serveur Linux avec Docker Compose.",
       "Nginx en reverse proxy devant l'application, MariaDB pour les données, Redis pour le cache.",
@@ -372,7 +372,7 @@ export const projects: Project[] = [
       "Avec mon groupe, nous avons débattu de la problématique : « Peut-on concilier progrès informatique et respect de l'environnement ? »",
       "Le résultat de nos recherches a été intégré à un site web dédié.",
     ],
-    role: "J'ai pris part au travail collectif de recherche, de débat et de synthèse autour des impacts environnementaux du numérique. Le groupe a produit une bibliographie, une frise chronologique, une présentation des impacts écologiques et une analyse PESTEL intégrées à un site web. Les parties que j'ai personnellement rédigées ou intégrées doivent être précisées pour distinguer ma contribution de celle de mes coéquipiers.",
+    role: "J'ai pris part au travail collectif de recherche, de débat et de synthèse autour des impacts environnementaux du numérique. Le groupe a produit une bibliographie, une frise chronologique, une présentation des impacts écologiques et une analyse PESTEL intégrées à un site web.",
     features: [
       "Bibliographie complète sur le sujet.",
       "Timeline des événements historiques liés à la controverse.",
