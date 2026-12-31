@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Iliès El Harouat",
-  title: "Développeur Full-Stack & Concepteur Logiciel",
+  title: "Étudiant en deuxième année de BUT Informatique",
   heroText:
     "J'écris le code d'une application et je monte le serveur et le réseau qui la font tourner.",
   manifesto:
