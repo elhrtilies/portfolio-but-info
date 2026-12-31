@@ -21,8 +21,9 @@ export const profile = {
 
 export const about = {
   bio: [
-    "Étudiant en deuxième année de BUT Informatique à Montpellier, je développe des applications en Java, en PHP (MVC) et en C. Je travaille aussi sur ce qui les fait tourner : serveurs Linux, conteneurs Docker et réseaux Cisco.",
-    "Persévérant et rigoureux, je cherche à comprendre un problème avant de le corriger. Mes jobs d'été en logistique et en restauration m'ont habitué au travail en équipe et au contact avec le public.",
+    "Je suis en deuxième année de BUT Informatique à Montpellier. Je développe en Java, en PHP et en C, et je travaille aussi sur ce qui fait tourner une application : serveurs Linux, conteneurs Docker et réseaux Cisco.",
+    "Je suis persévérant : je ne lâche pas un problème avant de l'avoir compris. C'est aussi ce que demande la boxe, que je pratique et que j'encadre bénévolement au Reilles Boxing Club. Je suis également à l'aise avec les autres. Coacher, présenter le BUT à des lycéens et participer à un concours d'éloquence m'ont habitué à parler devant un groupe, et mes jobs d'été en restauration et en logistique à travailler vite et en équipe.",
+    "Après le BUT, je veux continuer dans le développement web, du serveur jusqu'à l'interface, et créer un jour ma propre entreprise.",
   ],
   interests: [
     "Coach bénévole de boxe au Reilles Boxing Club.",
