@@ -82,7 +82,7 @@ export type Project = {
   mine?: string; // one sentence on my own part, shown on the home page for the featured projects
   role: string[]; // what I did myself, one task per line
   features: string[];
-  learnings: string[];
+  learnings: (string | { title: string; text: string })[]; // title + text on the 4 featured projects
   stack: string[];
   tools?: { group: string; items: string[] }[]; // detailed stack, shown as its own section
   images: { src: string; alt: string; caption?: string; w?: number; h?: number }[]; // w/h default to 1920x1080
@@ -103,7 +103,9 @@ export const projects: Project[] = [
     flow: { steps: ["Contrôleur", "Repository", "SQL"], note: "Le repository renvoie des objets du modèle. Les vues sont séparées, avec un thème par parfum." },
     meta: "R3.01, équipe de 3 · 2026",
     context: [
-      "Maison Sillage est une parfumerie de niche fictive. Nous avons développé sa boutique en ligne à trois pour la ressource R3.01, sur un dépôt GitLab partagé.",
+      "Maison Sillage est une parfumerie de niche fictive. Pour la ressource R3.01, nous avons développé à trois sa boutique en ligne, en PHP, avec une base de données SQL.",
+      "La difficulté d'une boutique, c'est que chacun n'y a pas les mêmes droits. Un visiteur consulte les parfums, un client gère son compte et ses commandes, un administrateur modifie le catalogue. Le site devait donc vérifier qui fait quoi à chaque étape.",
+      "Nous nous sommes réparti le travail par fonctionnalité sur un dépôt GitLab commun. Je me suis occupé des produits, de la gestion du compte, du rôle administrateur et des thèmes visuels. Les autres membres ont pris en charge le panier, les commandes, la connexion et l'inscription.",
     ],
     role: [
       "J'ai codé le modèle des parfums et leur repository, qui fait le lien avec la base de données.",
@@ -120,10 +122,10 @@ export const projects: Project[] = [
       "Création de compte avec validation de l'e-mail, connexion, commandes et historique des achats.",
     ],
     learnings: [
-      "Séparer les traitements, les données et l'affichage d'une application web avec le modèle MVC.",
-      "Isoler les accès à la base de données dans un repository, pour garder les requêtes SQL hors des contrôleurs.",
-      "Gérer des droits différents pour les clients et pour l'administrateur.",
-      "Développer à plusieurs sur GitLab et documenter le projet dans un README.",
+      { title: "Réaliser un développement d'application", text: "J'ai écrit la classe Produit et son repository, qui transforme chaque ligne de la base en objet PHP. Le reste du site n'a plus à s'occuper du SQL : le panier, par exemple, demande au repository une liste de parfums à partir de leurs identifiants." },
+      { title: "Sécuriser les accès", text: "Chaque action réservée à l'administrateur vérifie son rôle côté serveur, même quand le bouton n'apparaît pas à l'écran. Pour modifier son compte, un client doit redonner son ancien mot de passe. S'il change d'adresse e-mail, la nouvelle reste en attente jusqu'à sa validation." },
+      { title: "Gérer des données", text: "J'ai utilisé des requêtes préparées pour lire et modifier les parfums. Elles séparent la requête des valeurs saisies par l'utilisateur, ce qui protège la base contre les injections SQL." },
+      { title: "Collaborer au sein d'une équipe", text: "Mon rôle administrateur s'appuie sur la connexion, qui a été écrite par un autre membre de l'équipe. J'ai donc travaillé à partir de son code avant d'y ajouter le mien. J'ai aussi rédigé le README, qui explique comment installer le projet." },
     ],
     stack: ["PHP", "MVC", "SQL", "HTML", "CSS", "GitLab"],
     images: [
@@ -147,8 +149,8 @@ export const projects: Project[] = [
     meta: "Nuit de l'Info, en équipe · Déc. 2026",
     context: [
       "La Nuit de l'Info 2026 (3 et 4 décembre) donnait une nuit aux équipes pour livrer une application web complète.",
-      "Le sujet national était proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
-      "Nous avons aussi traité quatre défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA), Getlink (application utilisable hors ligne, synchronisée au retour du réseau) et GreenSkill (un skill pour Claude qui repère et corrige le code trop gourmand).",
+      "Le sujet national était proposé par Surfrider Foundation. Les analyses officielles de l'eau se font surtout pendant la saison de baignade, alors que les surfeurs sont à l'eau toute l'année et voient les pollutions. Il fallait leur donner un journal de sessions simple, et rassembler leurs observations dans un observatoire participatif.",
+      "Nous avons aussi traité quatre défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon), Decathlon (fiches produit adaptées au niveau du lecteur), Getlink (application utilisable hors ligne) et GreenSkill (un skill pour Claude qui repère et corrige le code trop gourmand).",
     ],
     role: [
       "Avec mon équipe, j'ai intégré les différents spots de surf dans l'application.",
@@ -163,11 +165,10 @@ export const projects: Project[] = [
       "Interface en français et en anglais, thème clair et sombre, navigation au clavier et respect de prefers-reduced-motion.",
     ],
     learnings: [
-      "Choisir les fonctionnalités prioritaires pour livrer une version cohérente en une nuit.",
-      "Faire fonctionner une application hors ligne : stockage local avec IndexedDB, service worker et synchronisation au retour du réseau.",
-      "Éviter les doublons lors d'une synchronisation avec une file d'envoi idempotente.",
-      "Comprendre les protections d'un compte : hachage du mot de passe, authentification TOTP, codes de secours et limitation des tentatives.",
-      "Limiter les données personnelles collectées et exportées.",
+      { title: "Conduire un projet", text: "En une nuit, il fallait choisir ce qui entrait dans la version finale. Notre équipe a livré le sujet national et quatre défis, et en a laissé un cinquième de côté alors qu'il était commencé." },
+      { title: "Réaliser un développement d'application", text: "Avec l'équipe, j'ai intégré les spots de surf. L'application en propose 37, avec une photo, une recherche et un filtre par région. Chaque fiche mélange des informations fixes et des conditions en direct (houle, vent, marée) qui viennent de l'API Open-Meteo." },
+      { title: "Comprendre le fonctionnement hors ligne", text: "Sur une plage, le réseau est souvent mauvais. Les sessions sont donc enregistrées sur le téléphone, puis envoyées au serveur quand la connexion revient, sans créer de doublon. C'est une façon de concevoir une application que j'ai découverte avec ce projet." },
+      { title: "Limiter les données personnelles", text: "Le compte est facultatif et le pseudonyme n'est jamais publié ni exporté. J'ai retenu qu'il faut se demander quelles données sont vraiment utiles avant de les collecter." },
     ],
     stack: ["TypeScript", "React 19", "React Router", "Tailwind CSS 4", "Vite", "PWA", "Node.js", "SQLite", "Docker", "node:test"],
     images: [
@@ -188,8 +189,9 @@ export const projects: Project[] = [
     flow: { steps: ["Joueur", "Nginx", "CTFd", "MariaDB · Redis"], note: "Connexion possible avec un compte Discord (OAuth2, via un plugin)." },
     meta: "SAÉ 3.01, équipe de 5 · 2026",
     context: [
-      "Un CTF (Capture The Flag) est une compétition de cybersécurité : chaque défi cache un « flag », un code secret que les équipes doivent retrouver pour marquer des points.",
+      "Un CTF (Capture The Flag) est une compétition de cybersécurité : chaque défi cache un « flag », un code secret que les équipes doivent retrouver pour marquer des points.",
       "Pour cette SAÉ, notre équipe de cinq étudiants devait livrer une plateforme complète : le site, les défis et l'histoire qui les relie. L'action se passe en 2087, à bord de la station ARCHE. Son IA, ÉLIA, a été corrompue par une voix nommée NULL, et chaque flag retrouvé aide à remettre un module en marche.",
+      "Nous sommes partis de CTFd, un logiciel libre conçu pour ce type de compétition, que nous avons adapté. L'équipe s'est partagé les défis, les plugins, l'interface et le serveur. Chaque évolution passait par une branche GitLab, relue avant d'être ajoutée au projet.",
     ],
     role: [
       "J'ai créé des défis de réseau, de web et de stéganographie, avec leurs énoncés et leurs indices.",
@@ -205,11 +207,10 @@ export const projects: Project[] = [
       "Un travail collaboratif sur GitLab : une branche par évolution, relue en merge request.",
     ],
     learnings: [
-      "Conteneuriser un service et l'exposer sur son propre port, sans perturber ceux qui tournent à côté.",
-      "Concevoir un défi complet : la faille, le parcours du joueur, les indices et la solution.",
-      "Situer le rôle de chaque service d'une architecture : reverse proxy Nginx, base MariaDB, cache Redis.",
-      "Tester les éléments interactifs après chaque modification d'un thème.",
-      "Travailler à cinq sur un même dépôt GitLab.",
+      { title: "Administrer des systèmes", text: "« La mémoire d'ÉLIA » tourne dans son propre conteneur Docker, sur un port à part. Le défi est donc isolé : s'il plante, la plateforme et les autres défis continuent de fonctionner. J'ai aussi compris le rôle de chaque service autour de CTFd : Nginx reçoit les visiteurs, MariaDB garde les données et Redis sert de cache." },
+      { title: "Concevoir un défi de cybersécurité", text: "Pour créer un défi, je pars de la faille, puis j'imagine le chemin que suivra le joueur. J'écris ensuite l'énoncé, les indices et la solution. Il faut aussi trouver le bon niveau, c'est pourquoi j'ai ajusté la difficulté et les points." },
+      { title: "Développer une interface", text: "J'ai refait l'apparence de CTFd : l'accueil, le fond animé et un décor par module. Un changement de thème peut casser un bouton ou un filtre ailleurs sur le site. J'ai donc appris à retester les éléments interactifs après chaque modification." },
+      { title: "Collaborer au sein d'une équipe", text: "À cinq sur le même dépôt, chacun travaille sur sa branche et propose une merge request. J'ai aussi participé à l'histoire commune, pour que mes défis et ceux des autres racontent la même chose." },
     ],
     stack: ["Docker", "CTFd", "Linux", "Nginx", "Python", "JavaScript", "MariaDB", "Redis"],
     tools: [
@@ -239,7 +240,9 @@ export const projects: Project[] = [
     flow: { steps: ["Cartes polymorphes", "playTurn", "cleanUp", "Interface JavaFX"] },
     meta: "SAÉ, en binôme · 2026",
     context: [
-      "Ce projet de programmation objet, réalisé en binôme au second semestre, consistait à concevoir une version jouable en Java du jeu de cartes Dominion, avec son extension Seaside.",
+      "Dominion est un jeu de cartes où chaque joueur construit son paquet au fil de la partie. Pour la SAÉ 2.01, nous devions en programmer une version jouable en Java, avec les cartes de l'extension Seaside.",
+      "Le projet s'est déroulé en binôme et en deux phases. De mars à avril 2026, nous avons codé la mécanique du jeu. De mai à juin, nous avons réalisé l'interface graphique en JavaFX, à partir d'un moteur fourni par les enseignants.",
+      "La difficulté vient des règles : presque chaque carte a son propre effet, et certaines cartes « Durée » agissent encore au tour suivant. La première phase était notée avec des tests automatiques que nous ne pouvions pas voir. Il fallait donc respecter les règles à la lettre.",
     ],
     role: [
       "J'ai codé une partie des cartes de l'extension, comme Outpost, Salvager et Sea Hag.",
@@ -253,9 +256,10 @@ export const projects: Project[] = [
       "Généricité et polymorphisme pour représenter les cartes.",
     ],
     learnings: [
-      "Concevoir l'architecture complète d'une application.",
-      "Écrire un code modulaire et réutilisable grâce à la généricité et au polymorphisme.",
-      "Relier la logique du jeu à l'interface en tenant compte de l'ergonomie.",
+      { title: "Réaliser un développement d'application", text: "Chaque carte est une classe qui définit son propre effet. Grâce au polymorphisme, le moteur peut jouer n'importe quelle carte de la même façon. J'ai codé une quinzaine de cartes sur ce principe." },
+      { title: "Faire évoluer un code existant", text: "Certaines cartes changent les règles du jeu. Outpost donne un tour supplémentaire, et Pirate réagit quand un joueur reçoit une carte. Pour elles, j'ai dû modifier aussi les méthodes communes, comme playTurn et gainedTo, sans casser les autres cartes." },
+      { title: "Tester son code", text: "Nous avons ajouté nos propres tests unitaires pour vérifier nos cartes, puisque ceux de la notation étaient cachés." },
+      { title: "Concevoir une interface", text: "J'ai utilisé les bindings de JavaFX, qui relient l'affichage à l'état du jeu. Quand le nombre d'actions ou d'achats change, l'écran se met à jour tout seul." },
     ],
     stack: ["Java", "JavaFX", "POO"],
     images: [

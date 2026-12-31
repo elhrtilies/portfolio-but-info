@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, GitlabLogo } from "@phosphor-icons/react/ssr";
-import { domains, projects } from "@/data/content";
+import { domains, projects, type Project } from "@/data/content";
 import DomainIcon from "@/components/DomainIcon";
 import Flow from "@/components/Flow";
 import Gallery from "@/components/Gallery";
@@ -19,6 +19,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   return p ? { title: p.title, description: p.summary } : {};
+}
+
+// Featured projects explain each skill with an example, the others keep a plain list.
+function Learnings({ items }: { items: Project["learnings"] }) {
+  const plain = items.filter((i) => typeof i === "string");
+  if (plain.length) return <RuledList items={plain} />;
+  return (
+    <div className="max-w-[65ch] space-y-7">
+      {items.map((i) => typeof i !== "string" && (
+        <div key={i.title}>
+          <h3 className="text-xl">{i.title}</h3>
+          <p className="mt-2 leading-relaxed">{i.text}</p>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -46,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
         </dl>
       ),
     }] : []),
-    { title: "Ce que j'ai appris", body: p.learnings.length ? <RuledList items={p.learnings} /> : <Todo>les apprentissages de ce projet</Todo> },
+    { title: "Compétences développées", body: p.learnings.length ? <Learnings items={p.learnings} /> : <Todo>les apprentissages de ce projet</Todo> },
   ];
 
   return (
