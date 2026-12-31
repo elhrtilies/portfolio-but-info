@@ -94,7 +94,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "maison-sillage",
-    mine: "Les produits et leur gestion par l'administrateur, le compte client et les thèmes visuels.",
+    mine: "La gestion des parfums par l'administrateur, le compte client et les thèmes visuels.",
     cover: "/decors/sillage.webp",
     domain: "web",
     title: "Maison Sillage",
@@ -106,11 +106,11 @@ export const projects: Project[] = [
     context: [
       "Maison Sillage est une parfumerie de niche fictive. Pour la ressource R3.01, nous avons développé à trois sa boutique en ligne, en PHP, avec une base de données SQL.",
       "La difficulté d'une boutique, c'est que chacun n'y a pas les mêmes droits. Un visiteur consulte les parfums, un client gère son compte et ses commandes, un administrateur modifie le catalogue. Le site devait donc vérifier qui fait quoi à chaque étape.",
-      "Nous nous sommes réparti le travail par fonctionnalité sur un dépôt GitLab commun. Je me suis occupé des produits, de la gestion du compte, du rôle administrateur et des thèmes visuels. Les autres membres ont pris en charge le panier, les commandes, la connexion et l'inscription.",
+      "Nous nous sommes réparti le travail par fonctionnalité sur un dépôt GitLab commun. Je me suis occupé de la modification des parfums, de la gestion du compte, du rôle administrateur et des thèmes visuels. Les autres membres ont pris en charge le panier, les commandes, la connexion et l'inscription.",
     ],
     role: [
-      "J'ai codé le modèle des parfums et leur repository, qui fait le lien avec la base de données.",
-      "J'ai ajouté le rôle administrateur, qui peut modifier et supprimer les parfums.",
+      "J'ai créé la classe Produit, qui représente un parfum dans le code.",
+      "J'ai ajouté le rôle administrateur, puis la modification et la suppression des parfums.",
       "J'ai fait les pages où le client modifie ou supprime son compte.",
       "J'ai créé en CSS un thème par parfum : les couleurs, la police et la forme du flacon.",
       "J'ai rédigé le README du projet.",
@@ -123,17 +123,17 @@ export const projects: Project[] = [
       "Création de compte avec validation de l'e-mail, connexion, commandes et historique des achats.",
     ],
     learnings: [
-      { title: "Réaliser un développement d'application", text: "J'ai écrit la classe Produit et son repository, qui transforme chaque ligne de la base en objet PHP. Le reste du site n'a plus à s'occuper du SQL : le panier, par exemple, demande au repository une liste de parfums à partir de leurs identifiants." },
+      { title: "Réaliser un développement d'application", text: "J'ai créé la classe Produit, puis les actions qui permettent à l'administrateur de modifier ou de supprimer un parfum. Le contrôleur vérifie le formulaire, puis confie le parfum au repository, qui est le seul à s'occuper du SQL." },
       { title: "Sécuriser les accès", text: "Chaque action réservée à l'administrateur vérifie son rôle côté serveur, même quand le bouton n'apparaît pas à l'écran. Pour modifier son compte, un client doit redonner son ancien mot de passe. S'il change d'adresse e-mail, la nouvelle reste en attente jusqu'à sa validation." },
-      { title: "Gérer des données", text: "J'ai utilisé des requêtes préparées pour lire et modifier les parfums. Elles séparent la requête des valeurs saisies par l'utilisateur, ce qui protège la base contre les injections SQL." },
+      { title: "Gérer des données", text: "Le site lit et modifie ses données avec des requêtes préparées. Elles séparent la requête des valeurs saisies par l'utilisateur, ce qui protège la base contre les injections SQL." },
       { title: "Collaborer au sein d'une équipe", text: "Mon rôle administrateur s'appuie sur la connexion, qui a été écrite par un autre membre de l'équipe. J'ai donc travaillé à partir de son code avant d'y ajouter le mien. J'ai aussi rédigé le README, qui explique comment installer le projet." },
     ],
     stack: ["PHP", "MVC", "SQL", "HTML", "CSS", "GitLab"],
     images: [
-      { src: "/projets/sillage-collection.webp", alt: "Page catalogue de Maison Sillage avec les six parfums", caption: "Le catalogue des six parfums, chacun avec son thème visuel.", w: 1920, h: 1044 },
+      { src: "/projets/sillage-collection.webp", alt: "Page catalogue de Maison Sillage avec les six parfums", caption: "Le catalogue des six parfums, chacun avec le thème visuel que je lui ai créé.", w: 1920, h: 1044 },
       { src: "/projets/sillage-fiche.webp", alt: "Fiche produit du parfum Brume d'Iris avec ses notes et le bouton Ajouter au coffret", caption: "La fiche d'un parfum, avec ses notes et l'ajout au panier (le « coffret »)." },
-      { src: "/projets/sillage-inscription.webp", alt: "Formulaire de création de compte de Maison Sillage", caption: "La création d'un compte client." },
-      { src: "/projets/sillage-connexion.webp", alt: "Page de connexion de Maison Sillage", caption: "La page de connexion." },
+      { src: "/projets/sillage-code-parfum.webp", alt: "Code PHP de la méthode mettreAJour du contrôleur des parfums, sur GitLab", caption: "Mon code pour modifier un parfum : il vérifie d'abord que la personne est administrateur, puis que le parfum existe et que le formulaire est complet.", w: 1240, h: 482 },
+      { src: "/projets/sillage-code-compte.webp", alt: "Code PHP de la méthode recupererUtilisateurAutorise, sur GitLab", caption: "La méthode que j'ai écrite pour protéger les comptes : seul le propriétaire du compte ou un administrateur peut continuer.", w: 1240, h: 455 },
     ],
     links: [],
   },
