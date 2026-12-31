@@ -32,28 +32,7 @@ export default async function ProjectPage({ params }: Props) {
 
   const sections: { title: string; body: React.ReactNode }[] = [
     { title: "Contexte", body: <div className="max-w-[65ch] space-y-3 leading-relaxed">{p.context.map((c) => <p key={c}>{c}</p>)}</div> },
-    {
-      title: p.contributions ? "Mes contributions" : "Mon rôle",
-      body: (
-        <>
-          {p.role ? <p className="max-w-[65ch] leading-relaxed">{p.role}</p> : <Todo>ce que j&apos;ai fait moi-même dans l&apos;équipe</Todo>}
-          {p.contributions && (
-            <ul className="mt-8 divide-y divide-line border-y border-line">
-              {p.contributions.map((c) => (
-                <li key={c.title} className="grid gap-2 py-6 md:grid-cols-[11rem_1fr] md:gap-6">
-                  <h3 className="text-lg text-[var(--c)]">{c.title}</h3>
-                  <div>
-                    <p className="max-w-[60ch] leading-relaxed">{c.text}</p>
-                    <p className="mt-2 leading-relaxed text-muted">{c.tags.join(" · ")}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      ),
-    },
-    ...(p.features.length ? [{ title: p.contributions ? "Travail collectif" : "Réalisation", body: <RuledList items={p.features} /> }] : []),
+    ...(p.features.length ? [{ title: "Réalisation", body: <RuledList items={p.features} /> }] : []),
     ...(p.tools ? [{
       title: "Technologies et outils",
       body: (
@@ -87,6 +66,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-16">
           <div className="grid min-w-0 gap-20">
             {p.images.length ? <Gallery images={p.images} /> : <Todo>capture d&apos;écran à ajouter</Todo>}
+            <Section title="Ce que j'ai fait"><RuledList items={p.role} /></Section>
             {(p.flow || p.architecture) && (
               <Section title="Architecture">
                 {p.flow && <Flow flow={p.flow} />}
@@ -99,12 +79,6 @@ export default async function ProjectPage({ params }: Props) {
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <dl className="space-y-6 border-t-4 border-[var(--c)] pt-5">
               <div><dt className="font-semibold">Cadre</dt><dd className="mt-1">{p.meta}</dd></div>
-              {p.contributions && (
-                <div>
-                  <dt className="font-semibold">Mes contributions</dt>
-                  <dd className="mt-1"><ul className="space-y-1">{p.contributions.map((c) => <li key={c.title}>{c.title}</li>)}</ul></dd>
-                </div>
-              )}
               <div><dt className="font-semibold">Stack</dt><dd className="mt-1 leading-relaxed">{p.stack.join(", ")}</dd></div>
             </dl>
             {p.links.length > 0 && (

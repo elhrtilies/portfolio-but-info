@@ -32,6 +32,7 @@ export default function CaseStudies() {
                   <Link href={`/projets/${p.slug}/`} className="card-link after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{p.title}</Link>
                 </h3>
                 <p className="mt-4 max-w-[48ch] text-lg leading-relaxed">{p.problem}</p>
+                {p.mine && <p className="mt-4 max-w-[52ch] leading-relaxed"><strong className="font-semibold">Ma part :</strong> {p.mine[0].toLowerCase() + p.mine.slice(1)}</p>}
                 {p.flow && <div className="mt-6 border-t border-line pt-5"><Flow flow={p.flow} compact /></div>}
                 <p className="mt-3 leading-relaxed text-muted">{p.stack.slice(0, 6).join(", ")}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">

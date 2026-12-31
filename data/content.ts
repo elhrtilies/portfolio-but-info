@@ -79,8 +79,8 @@ export type Project = {
   flow?: { steps: string[]; note?: string }; // validated by Iliès, drawn as a small diagram on featured projects
   meta: string;
   context: string[];
-  role: string | null;
-  contributions?: { title: string; text: string; tags: string[] }[]; // my own tasks; features then holds the team's work
+  mine?: string; // one sentence on my own part, shown on the home page for the featured projects
+  role: string[]; // what I did myself, one task per line
   features: string[];
   learnings: string[];
   stack: string[];
@@ -93,6 +93,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "maison-sillage",
+    mine: "Les produits et leur gestion par l'administrateur, le compte client et les thèmes visuels.",
     cover: "/decors/sillage.webp",
     domain: "web",
     title: "Maison Sillage",
@@ -104,13 +105,19 @@ export const projects: Project[] = [
     context: [
       "Maison Sillage est une parfumerie de niche fictive. Nous avons développé sa boutique en ligne à trois pour la ressource R3.01, sur un dépôt GitLab partagé.",
     ],
-    role: "J'ai réalisé le modèle et le repository des produits, le rôle administrateur avec la gestion des parfums, ainsi que la modification et la suppression du compte. J'ai aussi créé les thèmes visuels par produit et rédigé le README.",
+    role: [
+      "J'ai codé le modèle des parfums et leur repository, qui fait le lien avec la base de données.",
+      "J'ai ajouté le rôle administrateur, qui peut modifier et supprimer les parfums.",
+      "J'ai fait les pages où le client modifie ou supprime son compte.",
+      "J'ai créé en CSS un thème par parfum : les couleurs, la police et la forme du flacon.",
+      "J'ai rédigé le README du projet.",
+    ],
     features: [
       "Architecture MVC avec modèles, vues et contrôleurs séparés.",
       "Base de données SQL pour les produits et les comptes.",
       "Panier (le « coffret ») et espace d'administration.",
       "Six parfums, chacun avec sa fiche et son thème visuel.",
-      "Création de compte et connexion des clients.",
+      "Création de compte avec validation de l'e-mail, connexion, commandes et historique des achats.",
     ],
     learnings: [
       "Séparer les traitements, les données et l'affichage d'une application web avec le modèle MVC.",
@@ -129,6 +136,7 @@ export const projects: Project[] = [
   },
   {
     slug: "swell",
+    mine: "L'intégration des spots de surf avec mon équipe et une aide au développement des fonctionnalités.",
     cover: "/decors/swell.webp",
     domain: "web",
     title: "SWELL",
@@ -142,7 +150,10 @@ export const projects: Project[] = [
       "Le sujet national était proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
       "Nous avons aussi traité trois défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA) et Getlink (application utilisable hors ligne, synchronisée au retour du réseau).",
     ],
-    role: "J'ai participé, avec mon équipe, à la réalisation de cette application pendant la Nuit de l'Info. Les fonctionnalités ci-dessous sont le résultat du travail collectif.",
+    role: [
+      "Avec mon équipe, j'ai intégré les différents spots de surf dans l'application.",
+      "J'ai aidé au développement des fonctionnalités pendant la nuit.",
+    ],
     features: [
       "Conditions marines en direct par spot (houle, vent, température de l'eau, marée) via l'API Open-Meteo, avec un badge quand les données sont anciennes ou indisponibles.",
       "Journal de sessions (création, modification, suppression) et signalement de pollutions.",
@@ -167,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "plateforme-ctf",
+    mine: "Des défis de réseau, de web et de stéganographie, un conteneur Docker et l'apparence du site.",
     cover: "/decors/ctf.webp",
     domain: "systemes",
     title: "Plateforme CTF",
@@ -179,33 +191,12 @@ export const projects: Project[] = [
       "Un CTF (Capture The Flag) est une compétition de cybersécurité : chaque défi cache un « flag », un code secret que les équipes doivent retrouver pour marquer des points.",
       "Pour cette SAÉ, notre équipe de cinq étudiants devait livrer une plateforme complète : le site, les défis et l'histoire qui les relie. L'action se passe en 2087, à bord de la station ARCHE. Son IA, ÉLIA, a été corrompue par une voix nommée NULL, et chaque flag retrouvé aide à remettre un module en marche.",
     ],
-    role: "Dans l'équipe, j'ai travaillé sur la création de défis, leur déploiement sous Docker, le scénario, l'esthétique du site et la personnalisation de CTFd.",
-    contributions: [
-      {
-        title: "Création de défis",
-        text: "J'ai participé à la conception et à la production de défis de plusieurs catégories. J'ai par exemple créé « Fréquence Fantôme », une capture réseau à analyser, générée par un script Python, et « La mémoire d'ÉLIA », une application web volontairement vulnérable. Chaque défi a son énoncé en français et en anglais, ses indices et sa solution rédigée.",
-        tags: ["Réseau", "Web", "Stéganographie", "Python"],
-      },
-      {
-        title: "Déploiement Docker",
-        text: "J'ai participé au déploiement des défis et à la configuration de leurs ports : un conteneur et un port par service, pour les isoler les uns des autres. Pour « La mémoire d'ÉLIA », j'ai écrit le Dockerfile, avec un utilisateur sans droits root, et ajouté le service au script de déploiement de l'équipe.",
-        tags: ["Conteneurisation", "Dockerfile", "Exposition de ports"],
-      },
-      {
-        title: "Écriture du scénario",
-        text: "J'ai participé à l'écriture de l'univers et à son intégration dans le jeu : les énoncés suivent l'histoire, les indices sont donnés par le robot PIXEL, et les personnages réagissent aux résolutions par des messages Discord.",
-        tags: ["Scénario", "Textes FR / EN", "Discord"],
-      },
-      {
-        title: "Identité visuelle",
-        text: "J'ai participé à l'identité visuelle du site. J'ai travaillé sur le thème « Hublot » : la station vue à travers une vitre, avec un effet de profondeur à la souris, et un décor propre à chaque module. Les décors ont été générés avec Gemini, puis découpés et optimisés en WebP.",
-        tags: ["Interface", "Animations CSS", "Responsive"],
-      },
-      {
-        title: "Personnalisation de CTFd",
-        text: "J'ai participé à l'adaptation de CTFd à notre scénario : nouvel accueil, filtre des défis par module, progression de l'équipe et décor qui se rallume quand un module est terminé. J'ai aussi corrigé un bug d'affichage qui empêchait de fermer la fenêtre d'un défi.",
-        tags: ["HTML", "CSS", "JavaScript", "API REST de CTFd"],
-      },
+    role: [
+      "J'ai créé des défis de réseau, de web et de stéganographie, avec leurs énoncés et leurs indices.",
+      "J'ai mis le défi web « La mémoire d'ÉLIA » dans un conteneur Docker, sur son propre port.",
+      "J'ai refait l'apparence du site : l'accueil, le fond animé et un décor différent pour chaque module.",
+      "J'ai participé à l'écriture de l'histoire et préparé les messages Discord des personnages.",
+      "J'ai ajusté la difficulté et les points des défis.",
     ],
     features: [
       "Une plateforme CTFd en ligne sur un serveur Linux, déployée avec Docker Compose.",
@@ -238,6 +229,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dominion-seaside",
+    mine: "Une partie des cartes, le déroulement d'un tour avec mon binôme, l'écran des scores et l'affichage des autres joueurs.",
     cover: "/decors/dominion.webp",
     domain: "logiciel",
     title: "Dominion Seaside",
@@ -249,7 +241,12 @@ export const projects: Project[] = [
     context: [
       "Ce projet de programmation objet, réalisé en binôme au second semestre, consistait à concevoir une version jouable en Java du jeu de cartes Dominion, avec son extension Seaside.",
     ],
-    role: "Avec mon binôme, j'ai programmé l'effet et la logique de cartes spécifiques, comme Cutpurse, et structuré le moteur autour des fonctions playTurn et cleanUp, qui gèrent le déroulement et les phases d'une partie. J'ai aussi participé à la conception et à la programmation de l'interface graphique.",
+    role: [
+      "J'ai codé une partie des cartes de l'extension, comme Outpost, Salvager et Sea Hag.",
+      "J'ai écrit playCard, la méthode qui joue une carte à partir de son nom.",
+      "Avec mon binôme, j'ai écrit playTurn et cleanUp, qui gèrent le déroulement d'un tour.",
+      "Sur l'interface, j'ai fait l'écran des scores, l'affichage des autres joueurs et la barre des actions, des achats et du trésor.",
+    ],
     features: [
       "Moteur de jeu : effets des cartes, déroulement des tours et transitions entre les phases.",
       "Interface graphique qui réagit en temps réel : sélection des cartes, interactions, mise à jour du plateau.",
@@ -278,7 +275,11 @@ export const projects: Project[] = [
       "SAÉ 1.03 : installer et configurer un système d'exploitation et des outils de développement. D'abord Windows sur une machine virtuelle, puis un vrai dual boot Linux / Windows sur une machine physique.",
       "SAÉ d'installation réseau : organiser la plateforme réseau d'une salle constituée de 25 PC. Il fallait aussi choisir notre base de données, installer MariaDB et configurer chacun des postes.",
     ],
-    role: "Pour la SAÉ réseau, j'ai été chargé de concevoir et de mettre en œuvre le réseau local : configurer et interconnecter les switchs, les routeurs et les postes clients.",
+    role: [
+      "J'ai conçu le réseau local de la salle.",
+      "J'ai configuré les switchs et les routeurs Cisco, puis je les ai reliés entre eux.",
+      "J'ai configuré les postes clients et leur connexion au réseau.",
+    ],
     features: [
       "Topologie modélisée et testée sur GNS3 avant tout passage sur le matériel, pour anticiper les erreurs de routage.",
       "Switchs et routeurs Cisco, VLAN, routage et attribution des adresses par DHCP.",
@@ -309,7 +310,11 @@ export const projects: Project[] = [
       "Premier projet de développement, réalisé en binôme pendant les SAÉ 1.01 et 1.02.",
       "La seconde phase est passée à la programmation orientée objet, avec une version « extended » du jeu.",
     ],
-    role: "J'ai conçu l'IA qui remplace un joueur humain et prend ses décisions en temps réel. J'ai aussi optimisé le code de la version « extended ».",
+    role: [
+      "J'ai codé les classes du joueur et de sa main de cartes.",
+      "Nous avons écrit l'IA à deux. J'ai fait la partie simulation : il fallait environ un million de tirages pour qu'elle prenne de bonnes décisions.",
+      "J'ai optimisé le code de la version « extended ».",
+    ],
     features: [
       "Code structuré en classes : carte, joueur, dealer, main, sabot, IA et interface utilisateur.",
       "IA qui décide selon une logique précise et cohérente.",
@@ -334,7 +339,9 @@ export const projects: Project[] = [
       "Un client voulait informatiser la gestion de son entreprise de plongée.",
       "En groupe, nous devions concevoir la base à partir de son cahier des charges, puis l'implémenter et l'interroger.",
     ],
-    role: "J'ai rédigé des requêtes SQL ciblées pour extraire les informations clés sur les clients et les employés.",
+    role: [
+      "J'ai écrit les requêtes SQL qui permettent de retrouver les informations sur les clients et les employés.",
+    ],
     features: [
       "Modèle entité-association affiné au fil des retours du client.",
       "Base implémentée selon ses exigences, avec des règles d'intégrité.",
@@ -362,7 +369,11 @@ export const projects: Project[] = [
       "Le directeur de l'IUT nous a mandatés pour analyser les taux de réussite et comprendre les causes d'échec des étudiants en informatique sur les six dernières promotions.",
       "Les données de départ : des fichiers CSV bruts issus de la plateforme de gestion des notes.",
     ],
-    role: "J'ai conçu le modèle entité-association avec héritage, créé la base, importé les données et écrit les vues SQL.",
+    role: [
+      "J'ai conçu le modèle entité-association, avec héritage.",
+      "J'ai créé la base et importé les fichiers CSV.",
+      "J'ai écrit les vues SQL.",
+    ],
     features: [
       "Modèle entité-association avec héritage.",
       "Import de l'ensemble des fichiers CSV dans la base.",
@@ -388,7 +399,9 @@ export const projects: Project[] = [
       "La SAÉ 1.05 consistait à imaginer un concept d'escape game, avec un thème et une clientèle cibles.",
       "Pour la SAÉ 1.06, nous avons créé le site internet du projet d'un autre groupe, qui jouait le rôle de client : un escape game d'horreur avec des animatroniques, pour un public assez jeune, dans le bâtiment K de l'IUT.",
     ],
-    role: "J'ai mené l'interview du client pour cerner ses attentes et celles des joueurs.",
+    role: [
+      "J'ai mené l'interview du client pour comprendre ce qu'il attendait et ce que les joueurs attendraient.",
+    ],
     features: [
       "Site web de l'escape game : scénario, déroulement des énigmes, tarifs et localisation.",
       "Fiche résumé en tête de page : thème, âge minimum, nombre de joueurs, durée et prix.",
@@ -412,7 +425,10 @@ export const projects: Project[] = [
       "Avec mon groupe, nous avons débattu de la problématique : « Peut-on concilier progrès informatique et respect de l'environnement ? »",
       "Le résultat de nos recherches a été intégré à un site web dédié.",
     ],
-    role: "J'ai pris part au travail collectif de recherche, de débat et de synthèse autour des impacts environnementaux du numérique. Le groupe a produit une bibliographie, une frise chronologique, une présentation des impacts écologiques et une analyse PESTEL intégrées à un site web.",
+    role: [
+      "J'ai rédigé la page du site sur les impacts écologiques.",
+      "J'ai participé aux recherches et au débat du groupe.",
+    ],
     features: [
       "Bibliographie complète sur le sujet.",
       "Timeline des événements historiques liés à la controverse.",
@@ -438,7 +454,9 @@ export const projects: Project[] = [
       "Imaginer une épicerie solidaire sur le campus de l'IUT, pour aider les étudiants en situation de précarité ou qui ont du mal à se déplacer pour faire leurs courses.",
       "Le projet était pensé comme un module optionnel qui rapporte 0,3 point de moyenne générale aux étudiants impliqués.",
     ],
-    role: "Je me suis assuré que nos différents livrables gardaient une identité visuelle cohérente.",
+    role: [
+      "J'ai veillé à garder la même identité visuelle sur le site, l'affiche et la page Instagram.",
+    ],
     features: [
       "Deux personas pour définir la cible.",
       "Maquette du site internet.",
@@ -466,7 +484,10 @@ export const projects: Project[] = [
     context: [
       "Nous devions concevoir le festival « Aura », un événement fictif de trois jours dédié à la réalité virtuelle, et prouver qu'il était viable sur le plan du budget et du planning.",
     ],
-    role: "J'ai élaboré le compte de résultat et le bilan prévisionnel, et réalisé le diagramme de Gantt et le réseau PERT.",
+    role: [
+      "J'ai fait le compte de résultat et le bilan prévisionnel.",
+      "J'ai réalisé le diagramme de Gantt et le réseau PERT.",
+    ],
     features: [
       "Compte de résultat et bilan prévisionnel : charges et bénéfices attendus.",
       "Diagramme de Gantt et réseau PERT pour structurer les phases, anticiper les délais et coordonner l'équipe.",
