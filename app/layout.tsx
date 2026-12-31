@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
-import RevealObserver from "@/components/RevealObserver";
 import { profile } from "@/data/content";
 import "./globals.css";
 
-// Geist for reading text, Space Grotesk kept for headings and display type, JetBrains Mono for technical labels.
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+// Bricolage Grotesque for headings (width axis used by the condensed name on the home page), Hanken Grotesk for reading text.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], axes: ["opsz", "wdth"], variable: "--font-bricolage" });
+const hanken = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-hanken" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ilies.vercel.app"),
@@ -20,17 +18,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html suppressHydrationWarning lang="fr" className={`${geist.variable} ${grotesk.variable} ${jetbrains.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
+    <html lang="fr" className={`${bricolage.variable} ${hanken.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
-        <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">
+        <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-4 focus:py-2 focus:text-bg">
           Aller au contenu
         </a>
         <Nav />
         <main id="contenu">{children}</main>
-        <RevealObserver />
         <Footer />
       </body>
     </html>

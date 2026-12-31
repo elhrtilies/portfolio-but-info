@@ -24,14 +24,14 @@ export default function CopyEmail({ email }: { email: string }) {
   const ok = state === "ok";
   return (
     <div>
-      <button type="button" onClick={copy} className="group flex max-w-full items-center gap-3 text-left font-display text-[clamp(1rem,4.4vw,3rem)] font-medium tracking-tight transition-transform duration-150 ease-snappy active:scale-[0.99]">
+      <button type="button" onClick={copy} className="group flex max-w-full items-center gap-3 text-left font-display text-[clamp(1rem,4.4vw,3rem)] font-bold tracking-tight transition-transform duration-150 ease-snappy active:scale-[0.99]">
         {email}
         <span aria-hidden className="grid shrink-0">
-          <Copy size={28} className={`${icon} text-muted group-hover:text-fg ${ok ? "scale-50 opacity-0" : "scale-100 opacity-100"}`} />
-          <Check size={28} className={`${icon} text-accent ${ok ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} />
+          <Copy size={28} className={`${icon} ${ok ? "scale-50 opacity-0" : "scale-100 opacity-100"}`} />
+          <Check size={28} className={`${icon} ${ok ? "scale-100 opacity-100" : "scale-50 opacity-0"}`} />
         </span>
       </button>
-      <p className="mt-3 text-sm text-muted" aria-live="polite">
+      <p className="mt-3 " aria-live="polite">
         {ok ? "Adresse copiée." : state === "error" ? "Copie impossible, utilisez le lien ci-dessous." : "Cliquer pour copier l'adresse."}
       </p>
     </div>

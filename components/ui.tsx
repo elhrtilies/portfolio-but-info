@@ -1,61 +1,50 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/ssr";
+import { domains, type Domain } from "@/data/content";
 
-// Double bezel: a thin outer tray holding the content core, with concentric radii.
-export const shell = "rounded-[1.75rem] bg-white/[0.03] p-1.5 ring-1 ring-white/10";
-export const core = "rounded-[calc(1.75rem-0.375rem)] bg-surface shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]";
+// --c: domain color readable as text on paper. --band / --on: solid background and the text color that goes on it.
+export const domainVars = (d: Domain) =>
+  ({ "--c": domains[d].color, "--band": domains[d].band, "--on": domains[d].on }) as React.CSSProperties;
 
-// Numbered like the home page stack (01, 02...). Number uses var(--c) on project pages, the green accent elsewhere.
-export function NumberedSection({ n, title, children, reveal = true }: { n: number; title: string; children: React.ReactNode; reveal?: boolean }) {
+export const container = "mx-auto max-w-7xl px-4 sm:px-6";
+export const frame = "border border-line bg-surface";
+
+// Photo behind a colored header. The parent needs "relative isolate"; tint is the color layer that keeps the text readable.
+export function Backdrop({ src, tint, priority }: { src: string; tint: string; priority?: boolean }) {
   return (
-    <section className={`${reveal ? "reveal " : ""}grid gap-3 md:grid-cols-[3.5rem_1fr]`}>
-      <p className="font-mono text-xs text-[var(--c,var(--color-accent))] md:pt-2.5">{String(n).padStart(2, "0")}</p>
-      <div>
-        <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
-        <div className="mt-5">{children}</div>
-      </div>
+    <div aria-hidden className="absolute inset-0 -z-10">
+      <Image src={src} alt="" fill sizes="100vw" priority={priority} className="object-cover object-left" />
+      <div className={`absolute inset-0 ${tint}`} />
+    </div>
+  );
+}
+
+export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="text-2xl md:text-3xl">{title}</h2>
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
 
-// Same ruled list as the home page stack columns.
 export function RuledList({ items }: { items: string[] }) {
   return (
-    <ul className="divide-y divide-line border-y border-line leading-relaxed text-fg/85">
+    <ul className="divide-y divide-line border-y border-line leading-relaxed">
       {items.map((i) => <li key={i} className="py-3">{i}</li>)}
     </ul>
   );
 }
 
-type SectionHeaderProps = { title: string; eyebrow?: string; intro?: string; size?: "lg" | "md"; className?: string };
+// sea = main action on paper, sun = main action on a colored band, none = outline in the surrounding text color.
+type ButtonProps = { href: string; children: React.ReactNode; tone?: "sea" | "sun"; external?: boolean; icon?: React.ReactNode };
 
-// One heading pattern for every section: optional mono eyebrow, the title, an optional short intro.
-export function SectionHeader({ title, eyebrow, intro, size = "lg", className = "" }: SectionHeaderProps) {
-  return (
-    <header className={`reveal ${className}`}>
-      {eyebrow && <p className="mb-4 font-mono text-xs text-accent">{eyebrow}</p>}
-      <h2 className={size === "lg" ? "max-w-[20ch] text-4xl font-semibold tracking-tighter md:text-5xl" : "text-2xl font-semibold tracking-tight md:text-3xl"}>{title}</h2>
-      {intro && <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">{intro}</p>}
-    </header>
-  );
-}
-
-// primary = green accent; domain = the current project's color (var(--c)), only used on project pages.
-type PillProps = { href: string; children: React.ReactNode; primary?: boolean; domain?: boolean; external?: boolean; icon?: React.ReactNode };
-
-// Pill button whose trailing icon sits in its own circle and nudges diagonally on hover.
-export function Pill({ href, children, primary, domain, external, icon }: PillProps) {
-  const cls = `group inline-flex items-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-sm font-medium transition-transform duration-150 ease-snappy active:scale-[0.97] ${
-    primary ? "bg-accent text-bg" : domain ? "bg-[var(--c)] text-bg" : "bg-white/5 text-fg ring-1 ring-white/10 hover:bg-white/10"}`;
-  const inner = (
-    <>
-      {children}
-      <span className={`grid size-8 place-items-center rounded-full transition-transform duration-200 ease-snappy group-hover:-translate-y-px group-hover:translate-x-0.5 group-hover:scale-105 ${primary || domain ? "bg-bg/15" : "bg-white/10"}`}>
-        {icon ?? <ArrowUpRight size={16} />}
-      </span>
-    </>
-  );
+export function Button({ href, children, tone, external, icon }: ButtonProps) {
+  const cls = `inline-flex min-h-12 items-center gap-2.5 whitespace-nowrap border-2 px-5 font-semibold transition-colors duration-150 ${
+    tone === "sea" ? "border-accent bg-accent text-bg hover:border-fg hover:bg-fg"
+    : tone === "sun" ? "border-ochre bg-ochre text-fg hover:border-bg hover:bg-bg"
+    : "border-current hover:bg-current/15"}`;
   return external
-    ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
-    : <Link href={href} className={cls}>{inner}</Link>;
+    ? <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children}{icon}</a>
+    : <Link href={href} className={cls}>{children}{icon}</Link>;
 }

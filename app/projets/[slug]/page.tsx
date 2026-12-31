@@ -7,9 +7,8 @@ import { domains, projects } from "@/data/content";
 import DomainIcon from "@/components/DomainIcon";
 import Flow from "@/components/Flow";
 import Gallery from "@/components/Gallery";
-import Shot from "@/components/Shot";
 import Todo from "@/components/Todo";
-import { NumberedSection, Pill, RuledList, core, shell } from "@/components/ui";
+import { Button, RuledList, Section, container, domainVars, frame } from "@/components/ui";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
@@ -32,20 +31,20 @@ export default async function ProjectPage({ params }: Props) {
   const d = domains[p.domain];
 
   const sections: { title: string; body: React.ReactNode }[] = [
-    { title: "Contexte", body: <div className="max-w-[65ch] space-y-3 leading-relaxed text-fg/85">{p.context.map((c) => <p key={c}>{c}</p>)}</div> },
+    { title: "Contexte", body: <div className="max-w-[65ch] space-y-3 leading-relaxed">{p.context.map((c) => <p key={c}>{c}</p>)}</div> },
     {
-      title: p.contributions ? "Mes contributions" : "Ma part",
+      title: p.contributions ? "Mes contributions" : "Mon rôle",
       body: (
         <>
-          {p.role ? <p className="max-w-[65ch] leading-relaxed text-fg/85">{p.role}</p> : <Todo>ce que j&apos;ai fait moi-même dans l&apos;équipe</Todo>}
+          {p.role ? <p className="max-w-[65ch] leading-relaxed">{p.role}</p> : <Todo>ce que j&apos;ai fait moi-même dans l&apos;équipe</Todo>}
           {p.contributions && (
             <ul className="mt-8 divide-y divide-line border-y border-line">
               {p.contributions.map((c) => (
                 <li key={c.title} className="grid gap-2 py-6 md:grid-cols-[11rem_1fr] md:gap-6">
-                  <h3 className="font-semibold tracking-tight text-[var(--c)]">{c.title}</h3>
+                  <h3 className="text-lg text-[var(--c)]">{c.title}</h3>
                   <div>
-                    <p className="max-w-[60ch] leading-relaxed text-fg/85">{c.text}</p>
-                    <p className="mt-3 font-mono text-xs leading-relaxed text-muted">{c.tags.join(" · ")}</p>
+                    <p className="max-w-[60ch] leading-relaxed">{c.text}</p>
+                    <p className="mt-2 leading-relaxed text-muted">{c.tags.join(" · ")}</p>
                   </div>
                 </li>
               ))}
@@ -54,15 +53,15 @@ export default async function ProjectPage({ params }: Props) {
         </>
       ),
     },
-    ...(p.features.length ? [{ title: p.contributions ? "Ce que nous avons réalisé en équipe" : "Ce que fait le projet", body: <RuledList items={p.features} /> }] : []),
+    ...(p.features.length ? [{ title: p.contributions ? "Travail collectif" : "Réalisation", body: <RuledList items={p.features} /> }] : []),
     ...(p.tools ? [{
       title: "Technologies et outils",
       body: (
         <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
           {p.tools.map((t) => (
-            <div key={t.group} className="border-t border-line pt-3">
-              <dt className="font-mono text-xs text-muted">{t.group}</dt>
-              <dd className="mt-2 leading-relaxed text-fg/85">{t.items.join(", ")}</dd>
+            <div key={t.group} className="border-t-2 border-[var(--c)] pt-3">
+              <dt className="font-semibold">{t.group}</dt>
+              <dd className="mt-2 leading-relaxed">{t.items.join(", ")}</dd>
             </div>
           ))}
         </dl>
@@ -72,86 +71,69 @@ export default async function ProjectPage({ params }: Props) {
   ];
 
   return (
-    <article style={{ "--c": d.color } as React.CSSProperties} className="relative">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[32rem] bg-[radial-gradient(44rem_22rem_at_15%_0%,color-mix(in_srgb,var(--c)_16%,transparent),transparent)]" />
-      <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-28 sm:px-6 md:pt-36">
-        <Link href="/#projets" className="group flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-fg">
-          <ArrowLeft size={16} className="transition-transform duration-200 ease-snappy group-hover:-translate-x-0.5" aria-hidden /> Tous les projets
-        </Link>
+    <article style={domainVars(p.domain)}>
+      <header className="bg-[var(--band)] text-[var(--on)]">
+        <div className={`pb-12 pt-8 md:pb-14 ${container}`}>
+          <Link href="/#projets" className="inline-flex items-center gap-2 py-1 font-medium underline-offset-4 hover:underline">
+            <ArrowLeft size={18} aria-hidden /> Tous les projets
+          </Link>
+          <h1 className="mt-8 max-w-[22ch] text-4xl leading-tight md:text-6xl md:leading-none">{p.title}</h1>
+          <p className="mt-5 max-w-[60ch] text-lg leading-relaxed md:text-xl">{p.summary}</p>
+          <p className="mt-6 flex items-center gap-2 font-semibold"><DomainIcon domain={p.domain} size={20} /> {d.label}</p>
+        </div>
+      </header>
 
-        <header className="mt-10">
-          <p className="flex items-center gap-2 font-mono text-xs text-[var(--c)]">
-            <DomainIcon domain={p.domain} size={16} /> {d.label} · {p.meta}
-          </p>
-          <h1 className="mt-4 max-w-[18ch] text-5xl font-semibold leading-[0.95] tracking-tighter md:text-6xl">{p.title}</h1>
-          <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-fg/75">{p.summary}</p>
-        </header>
-
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_17rem] lg:gap-14">
+      <div className={`py-14 md:py-20 ${container}`}>
+        <div className="grid gap-12 lg:grid-cols-[1fr_18rem] lg:gap-16">
           <div className="grid min-w-0 gap-20">
-            {p.images.length ? <Gallery images={p.images} /> : <Shot />}
+            {p.images.length ? <Gallery images={p.images} /> : <Todo>capture d&apos;écran à ajouter</Todo>}
             {(p.flow || p.architecture) && (
-              <section aria-labelledby="architecture" className="reveal">
-                <h2 id="architecture" className="font-mono text-xs font-normal text-muted">Architecture</h2>
-                <div className="mt-4">{p.flow && <Flow flow={p.flow} />}</div>
-                {p.architecture && <p className="mt-5 max-w-[65ch] leading-relaxed text-fg/85">{p.architecture}</p>}
-              </section>
+              <Section title="Architecture">
+                {p.flow && <Flow flow={p.flow} />}
+                {p.architecture && <p className="mt-5 max-w-[65ch] leading-relaxed">{p.architecture}</p>}
+              </Section>
             )}
-            {sections.map((s, i) => <NumberedSection key={s.title} n={i + 1} title={s.title}>{s.body}</NumberedSection>)}
+            {sections.map((s) => <Section key={s.title} title={s.title}>{s.body}</Section>)}
           </div>
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className={shell}>
-              <div className={`p-5 text-sm ${core}`}>
-              <dl className="space-y-6">
+            <dl className="space-y-6 border-t-4 border-[var(--c)] pt-5">
+              <div><dt className="font-semibold">Cadre</dt><dd className="mt-1">{p.meta}</dd></div>
+              {p.contributions && (
                 <div>
-                  <dt className="font-mono text-xs text-muted">Cadre</dt>
-                  <dd className="mt-1.5">{p.meta}</dd>
+                  <dt className="font-semibold">Mes contributions</dt>
+                  <dd className="mt-1"><ul className="space-y-1">{p.contributions.map((c) => <li key={c.title}>{c.title}</li>)}</ul></dd>
                 </div>
-                {p.contributions && (
-                  <div>
-                    <dt className="font-mono text-xs text-muted">Mes contributions</dt>
-                    <dd className="mt-1.5"><ul className="space-y-1">{p.contributions.map((c) => <li key={c.title}>{c.title}</li>)}</ul></dd>
-                  </div>
-                )}
-                <div>
-                  <dt className="font-mono text-xs text-muted">Stack</dt>
-                  <dd className="mt-2.5 flex flex-wrap gap-1.5">
-                    {p.stack.map((s) => <span key={s} className="rounded-full px-2.5 py-1 font-mono text-xs text-fg/85 ring-1 ring-[var(--c)]/30">{s}</span>)}
-                  </dd>
-                </div>
-              </dl>
-                {p.links.length > 0 && (
-                  <div className="mt-6 flex flex-col items-start gap-2 border-t border-line pt-5">
-                    {p.links.map((l) => <Pill key={l.href} href={l.href} external domain icon={<GitlabLogo size={16} />}>{l.label}</Pill>)}
-                  </div>
-                )}
+              )}
+              <div><dt className="font-semibold">Stack</dt><dd className="mt-1 leading-relaxed">{p.stack.join(", ")}</dd></div>
+            </dl>
+            {p.links.length > 0 && (
+              <div className="mt-7 flex flex-col items-start gap-3">
+                {p.links.map((l) => <Button key={l.href} href={l.href} external tone="sea" icon={<GitlabLogo size={20} aria-hidden />}>{l.label}</Button>)}
               </div>
-            </div>
+            )}
           </aside>
         </div>
 
-        <nav aria-label="Autres projets" className="mt-28 grid gap-5 border-t border-line pt-12 sm:grid-cols-2">
+        <nav aria-label="Autres projets" className="mt-24 grid gap-5 border-t border-line pt-12 sm:grid-cols-2">
           {[{ q: prev, label: "Projet précédent", end: false }, { q: next, label: "Projet suivant", end: true }].map(({ q, label, end }) => {
             const img = q.images[0];
             return (
-              <Link key={label} href={`/projets/${q.slug}/`} style={{ "--c": domains[q.domain].color } as React.CSSProperties}
-                className={`group block transition-transform duration-150 ease-snappy active:scale-[0.99] ${shell}`}>
-                <span className={`flex items-center gap-4 p-3 ${core} ${end ? "sm:flex-row-reverse sm:text-right" : ""}`}>
-                  <span aria-hidden className="relative grid aspect-[4/3] w-24 shrink-0 place-items-center overflow-hidden rounded-xl bg-black/30 text-[var(--c)]">
+              <Link key={label} href={`/projets/${q.slug}/`} style={domainVars(q.domain)}
+                className={`group flex items-center gap-5 p-3 ${frame} ${end ? "sm:flex-row-reverse sm:text-right" : ""}`}>
+                  <span aria-hidden className="relative grid aspect-[4/3] w-28 shrink-0 place-items-center overflow-hidden bg-[var(--band)] text-[var(--on)]">
                     {img
-                      ? <Image src={img.src} alt={img.alt} fill sizes="96px" className="object-cover object-top transition-transform duration-300 ease-snappy group-hover:scale-[1.05]" />
+                      ? <Image src={img.src} alt={img.alt} fill sizes="112px" className="object-cover object-top" />
                       : <DomainIcon domain={q.domain} size={28} />}
                   </span>
                   <span className="min-w-0">
-                    <span className={`flex items-center gap-2 font-mono text-xs text-muted ${end ? "sm:justify-end" : ""}`}>
-                      {!end && <ArrowLeft size={14} aria-hidden className="transition-transform duration-200 ease-snappy group-hover:-translate-x-0.5" />}
+                    <span className={`flex items-center gap-2 text-muted ${end ? "sm:justify-end" : ""}`}>
+                      {!end && <ArrowLeft size={14} aria-hidden />}
                       {label}
-                      {end && <ArrowRight size={14} aria-hidden className="transition-transform duration-200 ease-snappy group-hover:translate-x-0.5" />}
+                      {end && <ArrowRight size={14} aria-hidden />}
                     </span>
-                    <span className="mt-1.5 block font-display text-lg font-semibold tracking-tight transition-colors group-hover:text-[var(--c)]">{q.title}</span>
+                    <span className="mt-1 block font-display text-xl font-semibold leading-tight tracking-tight decoration-2 underline-offset-4 group-hover:underline">{q.title}</span>
                   </span>
-                </span>
               </Link>
             );
           })}

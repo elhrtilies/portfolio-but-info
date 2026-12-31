@@ -4,14 +4,14 @@ import type { Project } from "@/data/content";
 type Props = { flow: NonNullable<Project["flow"]>; compact?: boolean };
 
 // Small architecture diagram: ordered steps joined by arrows in the domain color (var(--c)).
-// compact = one mono line for the home cards; otherwise chips, vertical on mobile, horizontal from md.
+// compact = one line for the home page; otherwise boxes, vertical on mobile, horizontal from md.
 export default function Flow({ flow, compact }: Props) {
   if (compact)
     return (
-      <ol aria-label="Architecture" className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs leading-relaxed text-fg/85">
+      <ol aria-label="Architecture" className="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium leading-relaxed">
         {flow.steps.map((s, i) => (
           <li key={s} className="flex items-center gap-2">
-            {i > 0 && <ArrowRight size={12} aria-hidden className="text-[var(--c)]" />}
+            {i > 0 && <ArrowRight size={14} weight="bold" aria-hidden className="text-[var(--c)]" />}
             {s}
           </li>
         ))}
@@ -20,20 +20,20 @@ export default function Flow({ flow, compact }: Props) {
 
   return (
     <div>
-      <ol aria-label="Architecture" className="reveal-stagger flex flex-col items-start gap-1.5 md:flex-row md:flex-wrap md:items-center md:gap-2">
+      <ol aria-label="Architecture" className="flex flex-col items-start gap-2 md:flex-row md:flex-wrap md:items-center">
         {flow.steps.map((s, i) => (
-          <li key={s} className="flex flex-col items-start gap-1.5 md:flex-row md:items-center md:gap-2">
+          <li key={s} className="flex flex-col items-start gap-2 md:flex-row md:items-center">
             {i > 0 && (
               <>
-                <ArrowDown size={14} aria-hidden className="ml-4 text-[var(--c)] md:hidden" />
-                <ArrowRight size={14} aria-hidden className="hidden text-[var(--c)] md:block" />
+                <ArrowDown size={18} weight="bold" aria-hidden className="ml-4 text-[var(--c)] md:hidden" />
+                <ArrowRight size={18} weight="bold" aria-hidden className="hidden text-[var(--c)] md:block" />
               </>
             )}
-            <span className="rounded-full bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-fg/90 ring-1 ring-[var(--c)]/30">{s}</span>
+            <span className="border-2 border-[var(--c)] bg-surface px-3 py-2 font-medium">{s}</span>
           </li>
         ))}
       </ol>
-      {flow.note && <p className="mt-4 text-sm leading-relaxed text-muted">{flow.note}</p>}
+      {flow.note && <p className="mt-4 leading-relaxed text-muted">{flow.note}</p>}
     </div>
   );
 }

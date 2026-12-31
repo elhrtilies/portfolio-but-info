@@ -6,7 +6,7 @@ export const profile = {
   heroText:
     "J'écris le code d'une application et je monte le serveur et le réseau qui la font tourner.",
   manifesto:
-    "J'organise le code pour qu'il se relise et se modifie sans casse : MVC, responsabilités séparées, design patterns quand ils simplifient vraiment. Côté navigateur, je ne charge que le nécessaire. Mon objectif : des applications rapides, sobres et faciles à maintenir.",
+    "J'organise mon code pour qu'il soit facile à relire et à modifier : architecture MVC, responsabilités séparées, design patterns quand ils simplifient le programme. Côté navigateur, je ne charge que le nécessaire.",
   email: "elharouatilies@gmail.com",
   linkedin: "https://www.linkedin.com/in/ili%C3%A8s-el-harouat-1a11a83a0/",
   github: "https://github.com/elhrtilies",
@@ -21,14 +21,14 @@ export const profile = {
 
 export const about = {
   bio: [
-    "Je suis à l'aise des deux côtés d'une application : j'écris son code (Java, PHP en MVC, C) et je monte le serveur et le réseau qui la font tourner (Linux, Docker, Cisco).",
-    "Persévérant et rigoureux, je ne lâche pas un problème avant de l'avoir compris. Mes jobs d'été en logistique et en restauration m'ont habitué au travail en équipe et au contact avec le public.",
+    "Étudiant en deuxième année de BUT Informatique à Montpellier, je développe des applications en Java, en PHP (MVC) et en C. Je travaille aussi sur ce qui les fait tourner : serveurs Linux, conteneurs Docker et réseaux Cisco.",
+    "Persévérant et rigoureux, je cherche à comprendre un problème avant de le corriger. Mes jobs d'été en logistique et en restauration m'ont habitué au travail en équipe et au contact avec le public.",
   ],
   interests: [
-    "Coach bénévole de boxe au Reilles Boxing Club",
+    "Coach bénévole de boxe au Reilles Boxing Club.",
     "Présentation du BUT Informatique à des élèves du lycée Champollion : programme, parcours et débouchés, avec un message sur la mixité dans le domaine.",
-    "Participation à un concours d'éloquence",
-    "Boxe, football, course à pied, pêche et voyages",
+    "Participation à un concours d'éloquence.",
+    "Boxe, football, course à pied, pêche et voyages.",
   ],
   education: [
     {
@@ -46,18 +46,18 @@ export const about = {
   ],
   languages: "Français langue maternelle, anglais C1 (technique et courant).",
   vision:
-    "Je veux concevoir des applications web performantes et éco-conçues, en optimisant chaque couche, du serveur jusqu'au rendu dans le navigateur.",
+    "Je veux concevoir des applications web performantes et éco-conçues, du serveur jusqu'au rendu dans le navigateur.",
   nextStep: "Je cherche un stage de 8 à 12 semaines dès avril 2027, à Montpellier, à Sète ou alentour.",
   afterBut: "Après le BUT, je souhaite évoluer dans le développement logiciel, en particulier dans la conception d’applications web full-stack. À plus long terme, j’aimerais créer ma propre entreprise." as string | null,
 };
 
-// One color per kind of work, reused on cards, filters and project pages.
+// One color per kind of work: color = text on paper, band = solid background, on = text on that background.
 export const domains = {
-  web: { label: "Web", color: "#38bdf8" },
-  logiciel: { label: "Logiciel", color: "#fbbf24" },
-  systemes: { label: "Systèmes et réseaux", color: "#fb923c" },
-  donnees: { label: "Données", color: "#2dd4bf" },
-  gestion: { label: "Gestion de projet", color: "#f472b6" },
+  web: { label: "Web", color: "#0f4c81", band: "#0f4c81", on: "#f8f4ea" },
+  logiciel: { label: "Logiciel", color: "#855300", band: "#e3a93c", on: "#14263a" },
+  systemes: { label: "Systèmes et réseaux", color: "#a53d24", band: "#b0442a", on: "#f8f4ea" },
+  donnees: { label: "Données", color: "#1c665c", band: "#b9dcd2", on: "#14263a" },
+  gestion: { label: "Gestion de projet", color: "#5a6020", band: "#5a6020", on: "#f8f4ea" },
 } as const;
 export type Domain = keyof typeof domains;
 
@@ -86,12 +86,14 @@ export type Project = {
   stack: string[];
   tools?: { group: string; items: string[] }[]; // detailed stack, shown as its own section
   images: { src: string; alt: string; caption?: string; w?: number; h?: number }[]; // w/h default to 1920x1080
+  cover?: string; // built by scripts/compose-decors.py
   links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
   {
     slug: "maison-sillage",
+    cover: "/decors/sillage.webp",
     domain: "web",
     title: "Maison Sillage",
     summary: "Boutique de parfums en ligne, en PHP et architecture MVC.",
@@ -100,75 +102,76 @@ export const projects: Project[] = [
     flow: { steps: ["Contrôleur", "Repository", "SQL"], note: "Le repository renvoie des objets du modèle. Les vues sont séparées, avec un thème par parfum." },
     meta: "R3.01, équipe de 3 · 2026",
     context: [
-      "Site e-commerce d'une parfumerie de niche fictive, développé à trois pour la ressource R3.01, avec un dépôt GitLab partagé.",
-      "Une boutique de parfums en PHP organisée en architecture MVC, avec base de données SQL, panier et espace d'administration.",
+      "Maison Sillage est une parfumerie de niche fictive. Nous avons développé sa boutique en ligne à trois pour la ressource R3.01, sur un dépôt GitLab partagé.",
     ],
-    role: "Le modèle et le repository des produits, le rôle administrateur et la gestion des parfums, la modification et la suppression du compte, les thèmes visuels par produit, et le README du projet.",
+    role: "J'ai réalisé le modèle et le repository des produits, le rôle administrateur avec la gestion des parfums, ainsi que la modification et la suppression du compte. J'ai aussi créé les thèmes visuels par produit et rédigé le README.",
     features: [
-      "Architecture MVC : modèles, vues et contrôleurs séparés.",
+      "Architecture MVC avec modèles, vues et contrôleurs séparés.",
       "Base de données SQL pour les produits et les comptes.",
       "Panier (le « coffret ») et espace d'administration.",
-      "Six parfums, chacun avec sa fiche et son propre univers visuel grâce aux thèmes par produit.",
+      "Six parfums, chacun avec sa fiche et son thème visuel.",
       "Création de compte et connexion des clients.",
     ],
     learnings: [
-      "Structurer une application web avec le modèle MVC pour séparer les traitements, les données et l'affichage.",
-      "Isoler les accès à la base de données dans un repository afin de ne pas disperser les requêtes SQL dans les contrôleurs.",
-      "Traduire des besoins fonctionnels en opérations concrètes : gérer les produits, les comptes et les actions réservées à l'administrateur.",
-      "Faire évoluer une base de code à plusieurs avec GitLab, en documentant le fonctionnement du projet dans un README.",
+      "Séparer les traitements, les données et l'affichage d'une application web avec le modèle MVC.",
+      "Isoler les accès à la base de données dans un repository, pour garder les requêtes SQL hors des contrôleurs.",
+      "Gérer des droits différents pour les clients et pour l'administrateur.",
+      "Développer à plusieurs sur GitLab et documenter le projet dans un README.",
     ],
     stack: ["PHP", "MVC", "SQL", "HTML", "CSS", "GitLab"],
     images: [
-      { src: "/projets/sillage-collection.webp", alt: "Page catalogue de Maison Sillage avec les six parfums", caption: "La page catalogue montre les six produits et leurs univers visuels différenciés : c'est le point d'entrée de la boutique.", w: 1920, h: 1044 },
-      { src: "/projets/sillage-fiche.webp", alt: "Fiche produit du parfum Brume d'Iris avec ses notes et le bouton Ajouter au coffret", caption: "La fiche produit rassemble les informations du parfum et permet de l'ajouter au panier, appelé « coffret » dans le projet." },
-      { src: "/projets/sillage-inscription.webp", alt: "Formulaire de création de compte de Maison Sillage", caption: "Cette capture illustre le parcours de création d'un compte client." },
-      { src: "/projets/sillage-connexion.webp", alt: "Page de connexion de Maison Sillage", caption: "La page de connexion complète le parcours utilisateur associé à la gestion des comptes." },
+      { src: "/projets/sillage-collection.webp", alt: "Page catalogue de Maison Sillage avec les six parfums", caption: "Le catalogue des six parfums, chacun avec son thème visuel.", w: 1920, h: 1044 },
+      { src: "/projets/sillage-fiche.webp", alt: "Fiche produit du parfum Brume d'Iris avec ses notes et le bouton Ajouter au coffret", caption: "La fiche d'un parfum, avec ses notes et l'ajout au panier (le « coffret »)." },
+      { src: "/projets/sillage-inscription.webp", alt: "Formulaire de création de compte de Maison Sillage", caption: "La création d'un compte client." },
+      { src: "/projets/sillage-connexion.webp", alt: "Page de connexion de Maison Sillage", caption: "La page de connexion." },
     ],
     links: [],
   },
   {
     slug: "swell",
+    cover: "/decors/swell.webp",
     domain: "web",
     title: "SWELL",
-    summary: "« Chaque vague compte » : journal nautique et observatoire de la qualité des eaux.",
+    summary: "Un journal de sessions pour les surfeurs et un observatoire participatif de la qualité des eaux.",
     problem: "Donner aux surfeurs un journal de sessions et un observatoire participatif de la qualité des eaux, utilisable même sans réseau.",
     architecture: "Application React et TypeScript installable (PWA). Service worker et IndexedDB hors ligne, file d'envoi sans doublon vers une API Node.js et SQLite, sous Docker.",
     flow: { steps: ["PWA React", "Service worker · IndexedDB", "File d'envoi sans doublon", "API Node.js", "SQLite"], note: "Sous Docker." },
     meta: "Nuit de l'Info, en équipe · Déc. 2026",
     context: [
-      "Réalisé en équipe pendant la Nuit de l'Info 2026 (3 et 4 décembre) : une nuit pour livrer une application web complète.",
-      "Sujet national proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
-      "Défis partenaires traités : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA) et Getlink (application utilisable hors ligne, synchronisée au retour du réseau).",
+      "La Nuit de l'Info 2026 (3 et 4 décembre) donnait une nuit aux équipes pour livrer une application web complète.",
+      "Le sujet national était proposé par Surfrider Foundation : un journal nautique pour les surfeurs et un observatoire participatif de la qualité des eaux.",
+      "Nous avons aussi traité trois défis partenaires : BGH (retrouver d'où vient un indicateur et détecter un doublon de synchronisation), Decathlon (fiches produit adaptées au niveau de l'utilisateur, avec un moteur de règles sans IA) et Getlink (application utilisable hors ligne, synchronisée au retour du réseau).",
     ],
-    role: "J'ai travaillé en équipe à la réalisation de cette application pendant la Nuit de l'Info. Le projet collectif a abouti à une PWA React/TypeScript reliée à une API Node.js et à une base SQLite, avec un fonctionnement hors ligne et une synchronisation au retour du réseau.",
+    role: "J'ai participé, avec mon équipe, à la réalisation de cette application pendant la Nuit de l'Info. Les fonctionnalités ci-dessous sont le résultat du travail collectif.",
     features: [
       "Conditions marines en direct par spot (houle, vent, température de l'eau, marée) via l'API Open-Meteo, avec un badge quand les données sont anciennes ou indisponibles.",
       "Journal de sessions (création, modification, suppression) et signalement de pollutions.",
       "Observatoire : statistiques calculées, graphiques SVG faits main, filtres et export CSV.",
-      "Fonctionne hors ligne : service worker, IndexedDB et file d'envoi idempotente, sans doublon à la resynchronisation.",
+      "Fonctionnement hors ligne avec un service worker, IndexedDB et une file d'envoi qui évite les doublons à la resynchronisation.",
       "Comptes facultatifs : mot de passe haché (scrypt), double authentification TOTP, codes de secours, blocage après plusieurs essais ratés, rôle administrateur.",
-      "Bilingue FR / EN, thème clair et sombre, navigation au clavier et respect de prefers-reduced-motion.",
+      "Interface en français et en anglais, thème clair et sombre, navigation au clavier et respect de prefers-reduced-motion.",
     ],
     learnings: [
-      "Apprendre à prioriser les fonctionnalités dans un temps très contraint et à livrer une version cohérente plutôt qu'une accumulation de fonctions inachevées.",
-      "Comprendre les contraintes d'une application offline-first : stockage local avec IndexedDB, service worker et synchronisation au retour du réseau.",
-      "Identifier le risque de doublons lors d'une synchronisation et l'intérêt d'une file d'envoi idempotente.",
-      "Relier les choix de sécurité aux usages : hachage des mots de passe, authentification TOTP, codes de secours et limitation des tentatives.",
-      "Prendre en compte la confidentialité en limitant les données personnelles collectées et exportées.",
+      "Choisir les fonctionnalités prioritaires pour livrer une version cohérente en une nuit.",
+      "Faire fonctionner une application hors ligne : stockage local avec IndexedDB, service worker et synchronisation au retour du réseau.",
+      "Éviter les doublons lors d'une synchronisation avec une file d'envoi idempotente.",
+      "Comprendre les protections d'un compte : hachage du mot de passe, authentification TOTP, codes de secours et limitation des tentatives.",
+      "Limiter les données personnelles collectées et exportées.",
     ],
     stack: ["TypeScript", "React 19", "React Router", "Tailwind CSS 4", "Vite", "PWA", "Node.js", "SQLite", "Docker", "node:test"],
     images: [
-      { src: "/projets/swell-spots.webp", alt: "Page Explorer les spots de SWELL avec une fiche surf de la Côte des Basques", caption: "L'écran Explorer présente les spots et leurs informations nautiques ; il matérialise la partie observatoire et consultation des conditions." },
-      { src: "/projets/swell-accueil.webp", alt: "Page d'accueil de SWELL avec les conditions en direct d'un spot", caption: "La page d'accueil met les conditions d'un spot en évidence et donne accès aux fonctionnalités principales de l'application." },
+      { src: "/projets/swell-spots.webp", alt: "Page Explorer les spots de SWELL avec une fiche surf de la Côte des Basques", caption: "L'écran Explorer, avec la liste des spots et leurs informations nautiques." },
+      { src: "/projets/swell-accueil.webp", alt: "Page d'accueil de SWELL avec les conditions en direct d'un spot", caption: "L'accueil, avec les conditions en direct d'un spot." },
     ],
     links: [{ label: "Voir le code sur GitLab", href: "https://gitlabinfo.iutmontp.univ-montp2.fr/berredaa/nuitinfo" }],
   },
   {
     slug: "plateforme-ctf",
+    cover: "/decors/ctf.webp",
     domain: "systemes",
     title: "Plateforme CTF",
-    summary: "« Opération Dernier Souffle » : une compétition de cybersécurité scénarisée, où chaque défi résolu aide à relancer une station spatiale en détresse.",
-    problem: "Proposer à des joueurs une compétition de cybersécurité accessible et immersive, sur une plateforme en ligne qui héberge aussi les services à attaquer.",
+    summary: "« Opération Dernier Souffle », une compétition de cybersécurité dont le scénario se déroule dans une station spatiale en détresse.",
+    problem: "Héberger en ligne une compétition de cybersécurité scénarisée, avec les services que les joueurs doivent attaquer.",
     architecture: "CTFd sous Docker Compose, derrière Nginx en reverse proxy, avec MariaDB et Redis. Chaque défi web a son propre conteneur et son port.",
     flow: { steps: ["Joueur", "Nginx", "CTFd", "MariaDB · Redis"], note: "Connexion possible avec un compte Discord (OAuth2, via un plugin)." },
     meta: "SAÉ 3.01, équipe de 5 · 2026",
@@ -189,12 +192,12 @@ export const projects: Project[] = [
         tags: ["Conteneurisation", "Dockerfile", "Exposition de ports"],
       },
       {
-        title: "Création du lore",
+        title: "Écriture du scénario",
         text: "J'ai participé à l'écriture de l'univers et à son intégration dans le jeu : les énoncés suivent l'histoire, les indices sont donnés par le robot PIXEL, et les personnages réagissent aux résolutions par des messages Discord.",
         tags: ["Scénario", "Textes FR / EN", "Discord"],
       },
       {
-        title: "Direction esthétique",
+        title: "Identité visuelle",
         text: "J'ai participé à l'identité visuelle du site. J'ai travaillé sur le thème « Hublot » : la station vue à travers une vitre, avec un effet de profondeur à la souris, et un décor propre à chaque module. Les décors ont été générés avec Gemini, puis découpés et optimisés en WebP.",
         tags: ["Interface", "Animations CSS", "Responsive"],
       },
@@ -212,10 +215,10 @@ export const projects: Project[] = [
     ],
     learnings: [
       "Conteneuriser un service et l'exposer sur son propre port, sans perturber ceux qui tournent à côté.",
-      "Concevoir un défi, c'est penser à la fois à la faille, au parcours du joueur, aux indices et à la solution.",
+      "Concevoir un défi complet : la faille, le parcours du joueur, les indices et la solution.",
       "Situer le rôle de chaque service d'une architecture : reverse proxy Nginx, base MariaDB, cache Redis.",
-      "Tester les éléments interactifs quand on modifie un thème, et pas seulement son apparence.",
-      "Avancer à cinq sur un même dépôt sans écraser le travail des autres.",
+      "Tester les éléments interactifs après chaque modification d'un thème.",
+      "Travailler à cinq sur un même dépôt GitLab.",
     ],
     stack: ["Docker", "CTFd", "Linux", "Nginx", "Python", "JavaScript", "MariaDB", "Redis"],
     tools: [
@@ -225,42 +228,42 @@ export const projects: Project[] = [
       { group: "Interface et suivi", items: ["HTML", "CSS", "JavaScript", "GitLab", "Trello"] },
     ],
     images: [
-      { src: "/projets/ctf-accueil.webp", alt: "Accueil du CTF Opération Dernier Souffle : la station ARCHE et la Terre vues à travers un hublot, avec un compte à rebours", caption: "L'accueil plonge le joueur à bord de la station : le temps restant devient une réserve d'oxygène." },
+      { src: "/projets/ctf-accueil.webp", alt: "Accueil du CTF Opération Dernier Souffle : la station ARCHE et la Terre vues à travers un hublot, avec un compte à rebours", caption: "L'accueil : le compte à rebours représente la réserve d'oxygène de la station." },
       { src: "/projets/ctf-challenges.webp", alt: "Page Défis filtrée sur le module Cœur d'ÉLIA, avec les défis web, leurs points et la progression par module", caption: "La page Défis : filtre par module, progression de l'équipe et décor propre à chaque salle.", w: 1896, h: 1066 },
       { src: "/projets/ctf-defi.webp", alt: "Fenêtre du défi Fréquence Fantôme avec son énoncé, son niveau et ses points", caption: "« Fréquence Fantôme », un défi réseau que j'ai créé. L'énoncé fait avancer l'histoire.", w: 1822, h: 1025 },
-      { src: "/projets/ctf-modules.webp", alt: "État des cinq modules de la station, dernière transmission d'ÉLIA et briefing des joueurs", caption: "L'état des cinq modules et la transmission d'ÉLIA : le lore sert aussi à expliquer les règles.", w: 1849, h: 1040 },
+      { src: "/projets/ctf-modules.webp", alt: "État des cinq modules de la station, dernière transmission d'ÉLIA et briefing des joueurs", caption: "L'état des cinq modules et la transmission d'ÉLIA, qui explique les règles aux joueurs.", w: 1849, h: 1040 },
       { src: "/projets/ctf-conteneur.webp", alt: "Console web du défi La mémoire d'ÉLIA, servie par son propre conteneur Docker", caption: "« La mémoire d'ÉLIA », un défi web que j'ai créé : l'application tourne dans son propre conteneur, sur un port dédié.", w: 1280, h: 720 },
     ],
     links: [],
   },
   {
     slug: "dominion-seaside",
+    cover: "/decors/dominion.webp",
     domain: "logiciel",
     title: "Dominion Seaside",
     summary: "Jeu de cartes en Java : moteur de jeu et interface graphique.",
     problem: "Rendre jouable en Java un jeu de cartes aux règles nombreuses : Dominion, extension Seaside.",
-    architecture: "Moteur objet séparé de l'interface : cartes polymorphes, playTurn et cleanUp orchestrent les phases, l'interface graphique se met à jour en temps réel.",
+    architecture: "Le moteur objet est séparé de l'interface. Les cartes sont polymorphes, playTurn et cleanUp gèrent les phases, et l'interface se met à jour en temps réel.",
     flow: { steps: ["Cartes polymorphes", "playTurn", "cleanUp", "Interface JavaFX"] },
     meta: "SAÉ, en binôme · 2026",
     context: [
-      "Projet de programmation objet réalisé en binôme au second semestre.",
-      "Une version jouable en Java du jeu de cartes Dominion, extension Seaside : il fallait concevoir l'architecture complète d'un jeu de cartes complexe.",
+      "Ce projet de programmation objet, réalisé en binôme au second semestre, consistait à concevoir une version jouable en Java du jeu de cartes Dominion, avec son extension Seaside.",
     ],
-    role: "Avec mon binôme, j'ai programmé l'effet et la logique de cartes spécifiques, comme Cutpurse, et structuré le cœur du moteur avec les fonctions cleanUp et playTurn, qui orchestrent le déroulement et les phases des parties. J'ai aussi participé à la conception et à la programmation de l'interface graphique.",
+    role: "Avec mon binôme, j'ai programmé l'effet et la logique de cartes spécifiques, comme Cutpurse, et structuré le moteur autour des fonctions playTurn et cleanUp, qui gèrent le déroulement et les phases d'une partie. J'ai aussi participé à la conception et à la programmation de l'interface graphique.",
     features: [
       "Moteur de jeu : effets des cartes, déroulement des tours et transitions entre les phases.",
       "Interface graphique qui réagit en temps réel : sélection des cartes, interactions, mise à jour du plateau.",
       "Généricité et polymorphisme pour représenter les cartes.",
     ],
     learnings: [
-      "Concevoir l'architecture complète d'une application, bien au-delà des bases de l'algorithmique.",
+      "Concevoir l'architecture complète d'une application.",
       "Écrire un code modulaire et réutilisable grâce à la généricité et au polymorphisme.",
-      "Relier proprement la logique métier à l'interface, en pensant à l'ergonomie.",
+      "Relier la logique du jeu à l'interface en tenant compte de l'ergonomie.",
     ],
     stack: ["Java", "JavaFX", "POO"],
     images: [
-      { src: "/projets/dominion-jeu.webp", alt: "Plateau du jeu Dominion Seaside : réserve de cartes et main du joueur", caption: "La capture montre le résultat jouable : réserve, cartes disponibles et main du joueur sont réunies dans l'interface JavaFX.", w: 1109, h: 773 },
-      { src: "/projets/dominion-code.webp", alt: "Extrait de la méthode playTurn du moteur de jeu", caption: "L'extrait de code illustre l'orchestration d'un tour par playTurn, au cœur de la séparation entre moteur de jeu et interface.", w: 645, h: 800 },
+      { src: "/projets/dominion-jeu.webp", alt: "Plateau du jeu Dominion Seaside : réserve de cartes et main du joueur", caption: "Le plateau de jeu en JavaFX, avec la réserve de cartes et la main du joueur.", w: 1109, h: 773 },
+      { src: "/projets/dominion-code.webp", alt: "Extrait de la méthode playTurn du moteur de jeu", caption: "Un extrait de playTurn, la méthode qui déroule un tour.", w: 645, h: 800 },
     ],
     links: [],
   },
@@ -269,7 +272,7 @@ export const projects: Project[] = [
     slug: "reseau-local",
     domain: "systemes",
     title: "Réseau d'une salle de 25 postes et dual boot",
-    summary: "Organiser le réseau d'une salle de 25 PC avec du matériel Cisco, puis installer un dual boot Linux / Windows.",
+    summary: "Organiser le réseau d'une salle de 25 PC avec du matériel Cisco, puis installer un dual boot Linux / Windows.",
     meta: "SAÉ 1.03 et SAÉ réseau · 2025 - 2026",
     context: [
       "SAÉ 1.03 : installer et configurer un système d'exploitation et des outils de développement. D'abord Windows sur une machine virtuelle, puis un vrai dual boot Linux / Windows sur une machine physique.",
@@ -290,9 +293,9 @@ export const projects: Project[] = [
     ],
     stack: ["Cisco", "GNS3", "VLAN", "DHCP", "MariaDB", "Linux", "Windows", "VirtualBox"],
     images: [
-      { src: "/projets/reseau-gns3.webp", alt: "Topologie du réseau sur GNS3 : switchs, routeur et deux VLAN", caption: "La topologie GNS3 sert à visualiser les équipements et les liaisons avant la configuration sur le matériel physique.", w: 1078, h: 586 },
-      { src: "/projets/dualboot-grub.webp", alt: "Menu de démarrage pendant l'installation d'Ubuntu en dual boot", caption: "Le menu GRUB confirme la présence des deux systèmes et permet de choisir l'environnement au démarrage.", w: 953, h: 696 },
-      { src: "/projets/dualboot-virtualbox.webp", alt: "VirtualBox avec les machines virtuelles du projet", caption: "VirtualBox a servi à préparer et tester une partie de l'environnement avant les manipulations sur machine physique.", w: 962, h: 552 },
+      { src: "/projets/reseau-gns3.webp", alt: "Topologie du réseau sur GNS3 : switchs, routeur et deux VLAN", caption: "La topologie du réseau sur GNS3, préparée avant la configuration du matériel.", w: 1078, h: 586 },
+      { src: "/projets/dualboot-grub.webp", alt: "Menu de démarrage pendant l'installation d'Ubuntu en dual boot", caption: "Le menu de démarrage GRUB, pendant l'installation du dual boot.", w: 953, h: 696 },
+      { src: "/projets/dualboot-virtualbox.webp", alt: "VirtualBox avec les machines virtuelles du projet", caption: "Les machines virtuelles utilisées avant de passer sur la machine physique.", w: 962, h: 552 },
     ],
     links: [],
   },
@@ -306,7 +309,7 @@ export const projects: Project[] = [
       "Premier projet de développement, réalisé en binôme pendant les SAÉ 1.01 et 1.02.",
       "La seconde phase est passée à la programmation orientée objet, avec une version « extended » du jeu.",
     ],
-    role: "La conception de l'intelligence artificielle qui remplace un joueur humain et prend ses décisions en temps réel, et l'optimisation du code de la version « extended ».",
+    role: "J'ai conçu l'IA qui remplace un joueur humain et prend ses décisions en temps réel. J'ai aussi optimisé le code de la version « extended ».",
     features: [
       "Code structuré en classes : carte, joueur, dealer, main, sabot, IA et interface utilisateur.",
       "IA qui décide selon une logique précise et cohérente.",
@@ -318,7 +321,7 @@ export const projects: Project[] = [
       "Choisir la structure de données adaptée au problème et alléger le programme : variables inutiles supprimées, boucles optimisées.",
     ],
     stack: ["Java", "POO"],
-    images: [{ src: "/projets/blackjack-schema.svg", alt: "Schéma de synthèse du déroulement d'une décision de l'IA au Blackjack", caption: "Schéma explicatif réalisé pour présenter les grandes étapes décrites dans le projet : lecture des mains, décision de l'IA, action puis mise à jour de la partie. Il ne s'agit pas d'une capture du code source." }],
+    images: [{ src: "/projets/blackjack-schema.svg", alt: "Schéma de synthèse du déroulement d'une décision de l'IA au Blackjack", caption: "Schéma explicatif des étapes d'une décision de l'IA, réalisé pour ce portfolio." }],
     links: [],
   },
   {
@@ -344,8 +347,8 @@ export const projects: Project[] = [
     ],
     stack: ["SQL", "Modèle entité-association"],
     images: [
-      { src: "/projets/bdd-mcd.webp", alt: "Modèle entité-association du club de plongée : membres, plongées, formations, matériel", caption: "Le MCD formalise les entités métier et leurs relations avant la création des tables relationnelles.", w: 1143, h: 756 },
-      { src: "/projets/bdd-sql.webp", alt: "Extrait de requêtes SQL pour la base de données du club de plongée", caption: "L'extrait SQL constitue une trace de l'interrogation de la base et complète le schéma conceptuel par sa mise en œuvre relationnelle." },
+      { src: "/projets/bdd-mcd.webp", alt: "Modèle entité-association du club de plongée : membres, plongées, formations, matériel", caption: "Le modèle entité-association du club, établi avant la création des tables.", w: 1143, h: 756 },
+      { src: "/projets/bdd-sql.webp", alt: "Extrait de requêtes SQL pour la base de données du club de plongée", caption: "Un extrait des requêtes SQL." },
     ],
     links: [],
   },
@@ -372,7 +375,7 @@ export const projects: Project[] = [
       "Exploiter des données pour aider une direction à décider.",
     ],
     stack: ["SQL", "CSV", "Modèle entité-association", "Statistiques"],
-    images: [{ src: "/projets/reussite-flux.svg", alt: "Schéma de synthèse du traitement des données de réussite étudiante", caption: "Schéma de synthèse du processus décrit : fichiers CSV, modélisation, import dans la base, vues SQL puis statistiques. Il explicite la démarche sans se substituer aux captures des requêtes ou du modèle réel." }],
+    images: [{ src: "/projets/reussite-flux.svg", alt: "Schéma de synthèse du traitement des données de réussite étudiante", caption: "Schéma explicatif du traitement des données, des fichiers CSV aux statistiques, réalisé pour ce portfolio." }],
     links: [],
   },
   {
@@ -382,8 +385,8 @@ export const projects: Project[] = [
     summary: "Concept d'escape game et site web de présentation, pour un client.",
     meta: "SAÉ 1.05 et 1.06, en groupe · 2025 - 2026",
     context: [
-      "SAÉ 1.05 : imaginer de toutes pièces un concept d'escape game, avec un thème et une clientèle cibles.",
-      "Nous avons ensuite repris le projet d'un autre groupe, qui jouait le rôle de client : un escape game d'horreur avec des animatroniques, pour un public assez jeune, dans le bâtiment K de l'IUT. La SAÉ 1.06 consistait à créer son site internet.",
+      "La SAÉ 1.05 consistait à imaginer un concept d'escape game, avec un thème et une clientèle cibles.",
+      "Pour la SAÉ 1.06, nous avons créé le site internet du projet d'un autre groupe, qui jouait le rôle de client : un escape game d'horreur avec des animatroniques, pour un public assez jeune, dans le bâtiment K de l'IUT.",
     ],
     role: "J'ai mené l'interview du client pour cerner ses attentes et celles des joueurs.",
     features: [
@@ -396,7 +399,7 @@ export const projects: Project[] = [
       "Choisir les solutions techniques adaptées aux attentes d'un client.",
     ],
     stack: ["HTML", "CSS"],
-    images: [{ src: "/projets/escape-game.webp", alt: "Site de l'escape game L'infiltration de l'IUT : fiche résumé et mission Sauvetage nocturne", caption: "La capture montre la page de présentation commerciale : le résumé du jeu et les informations pratiques sont visibles dès l'arrivée sur le site.", w: 1850, h: 818 }],
+    images: [{ src: "/projets/escape-game.webp", alt: "Site de l'escape game L'infiltration de l'IUT : fiche résumé et mission Sauvetage nocturne", caption: "La page d'accueil du site, avec le résumé du jeu et les informations pratiques.", w: 1850, h: 818 }],
     links: [],
   },
   {
@@ -419,10 +422,10 @@ export const projects: Project[] = [
       "Construire une argumentation à partir de sources et distinguer les faits documentés des opinions.",
       "Utiliser une grille PESTEL pour examiner les dimensions politiques, économiques, sociales, technologiques, environnementales et légales d'un sujet.",
       "Organiser une controverse en plusieurs supports complémentaires : bibliographie, chronologie, analyse des impacts et pages web.",
-      "Confronter des points de vue différents et synthétiser un débat collectif sans réduire le sujet à une réponse simpliste.",
+      "Confronter des points de vue différents et en faire la synthèse.",
     ],
     stack: ["HTML", "CSS"],
-    images: [{ src: "/projets/controverse.webp", alt: "Page d'accueil du site sur la controverse : peut-on concilier progrès technologique et respect de l'environnement ?", caption: "La page d'accueil introduit la question centrale et donne accès aux différentes parties de l'analyse documentaire.", w: 902, h: 913 }],
+    images: [{ src: "/projets/controverse.webp", alt: "Page d'accueil du site sur la controverse : peut-on concilier progrès technologique et respect de l'environnement ?", caption: "La page d'accueil du site, avec la question étudiée et l'accès aux différentes parties.", w: 902, h: 913 }],
     links: [],
   },
   {
@@ -442,15 +445,15 @@ export const projects: Project[] = [
       "Maquette de la page Instagram et affiche du projet.",
     ],
     learnings: [
-      "Partir des besoins des utilisateurs avant de dessiner une interface, en s'appuyant sur des personas pour rendre les publics cibles concrets.",
+      "Définir les besoins des utilisateurs avec des personas avant de dessiner une interface.",
       "Maintenir une identité visuelle cohérente entre plusieurs supports : site web, affiche et réseau social.",
-      "Répartir les tâches et coordonner une équipe autour de livrables complémentaires.",
-      "Présenter un projet solidaire de manière claire, accessible et adaptée aux étudiants auxquels il s'adresse.",
+      "Répartir les tâches entre plusieurs livrables.",
+      "Adapter la présentation d'un projet solidaire aux étudiants.",
     ],
     stack: ["Maquettage", "Personas"],
     images: [
-      { src: "/projets/solidariut-site.webp", alt: "Maquette du site Solidar'IUT : page d'accueil et page de présentation de l'épicerie", caption: "La maquette du site traduit le besoin identifié en parcours d'information pour les étudiants concernés.", w: 451, h: 623 },
-      { src: "/projets/solidariut-affiche.webp", alt: "Affiche du projet et maquette de la page Instagram Solidar'IUT", caption: "L'affiche et la maquette Instagram montrent le travail d'identité visuelle et de communication autour du projet.", w: 715, h: 487 },
+      { src: "/projets/solidariut-site.webp", alt: "Maquette du site Solidar'IUT : page d'accueil et page de présentation de l'épicerie", caption: "La maquette du site, avec l'accueil et la présentation de l'épicerie.", w: 451, h: 623 },
+      { src: "/projets/solidariut-affiche.webp", alt: "Affiche du projet et maquette de la page Instagram Solidar'IUT", caption: "L'affiche du projet et la maquette de la page Instagram.", w: 715, h: 487 },
     ],
     links: [],
   },
@@ -458,11 +461,10 @@ export const projects: Project[] = [
     slug: "festival-aura",
     domain: "gestion",
     title: "Festival Aura",
-    summary: "Organiser de A à Z un festival fictif de réalité virtuelle sur trois jours.",
+    summary: "Organisation d'un festival fictif de réalité virtuelle sur trois jours.",
     meta: "SAÉ 2.05 · 2026",
     context: [
-      "Concevoir de A à Z un événement fictif : le festival « Aura », un événement immersif de trois jours dédié à la réalité virtuelle.",
-      "Il fallait prouver que l'événement était viable, financièrement et en termes de planning.",
+      "Nous devions concevoir le festival « Aura », un événement fictif de trois jours dédié à la réalité virtuelle, et prouver qu'il était viable sur le plan du budget et du planning.",
     ],
     role: "J'ai élaboré le compte de résultat et le bilan prévisionnel, et réalisé le diagramme de Gantt et le réseau PERT.",
     features: [
@@ -473,10 +475,10 @@ export const projects: Project[] = [
       "Identifier les dépendances entre tâches avec un réseau PERT avant de fixer un calendrier réaliste.",
       "Utiliser un diagramme de Gantt pour visualiser les durées, les chevauchements et les jalons du projet.",
       "Évaluer la viabilité financière d'un événement en distinguant les charges et les recettes prévisionnelles.",
-      "Faire converger les contraintes de planning et de budget dans une proposition de projet cohérente.",
+      "Tenir compte à la fois du planning et du budget.",
     ],
     stack: ["GanttProject", "PERT"],
-    images: [{ src: "/projets/aura-planning.webp", alt: "Réseau PERT et diagramme de Gantt du festival Aura", caption: "Le réseau PERT rend visibles les dépendances entre tâches ; le Gantt positionne ces tâches dans le calendrier du festival.", w: 841, h: 566 }],
+    images: [{ src: "/projets/aura-planning.webp", alt: "Réseau PERT et diagramme de Gantt du festival Aura", caption: "Le réseau PERT, qui montre les dépendances entre les tâches, et le diagramme de Gantt du festival.", w: 841, h: 566 }],
     links: [],
   },
 ];

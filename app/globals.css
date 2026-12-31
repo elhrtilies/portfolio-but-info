@@ -1,61 +1,47 @@
 @import "tailwindcss";
 
+/* « Méditerranée brute »: limewash paper, deep sea blue, ochre, terracotta, a touch of sea green. */
 @theme {
-  --color-bg: #0a0a0b;
-  --color-surface: #111113;
-  --color-line: rgb(255 255 255 / 0.08);
-  --color-fg: #ededed;
-  --color-muted: #8a8f98;
-  --color-accent: #4ade80;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --color-bg: #f8f4ea;
+  --color-surface: #fffdf8;
+  --color-line: rgb(20 38 58 / 0.2);
+  --color-fg: #14263a;
+  --color-muted: #4f5b67;
+  --color-accent: #0f4c81;
+  --color-ochre: #e3a93c;
+  --color-terracotta: #b0442a;
+  --color-aqua: #b9dcd2;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* In the base layer so utilities (e.g. focus-visible:outline-none on stretched card links) can override them. */
 @layer base {
-  html { background: var(--color-bg); color: var(--color-fg); scroll-behavior: smooth; }
+  html { background: var(--color-bg); color: var(--color-fg); color-scheme: light; scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  ::selection { background: var(--color-accent); color: var(--color-bg); }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  ::selection { background: var(--color-ochre); color: var(--color-fg); }
+  /* currentColor keeps the ring visible on paper and on every colored band. */
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
   p, li, dd { text-wrap: pretty; }
 }
 
-/* Sections fade in as they enter the viewport; CSS only, skipped where unsupported or reduced motion is asked. */
-/* Scroll reveal (trigger-based, plays once). Hidden only when JS runs; reduced motion = no movement, short fade. */
-.reveal, .reveal-stagger > * {
-  transition: opacity 500ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms cubic-bezier(0.23, 1, 0.32, 1);
+/* Moving images: mouse devices only, never with reduced motion. --mx / --my come from PointerArea. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Slides a slightly enlarged image inside its frame, against the mouse. */
+  .drift {
+    transform: translate(calc(var(--mx, 0) * -1%), calc(var(--my, 0) * -1%)) scale(1.03);
+    transition: transform 500ms var(--ease-snappy);
+  }
+  .wipe { animation: wipe 550ms var(--ease-snappy); }
+  /* Scroll parallax. Static where view() is unsupported. */
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: cover; }
+  }
 }
-.reveal-stagger > * { transition-delay: calc(var(--i, 0) * 60ms); }
-html.js .reveal:not(.is-visible), html.js .reveal-stagger:not(.is-visible) > * { opacity: 0; transform: translateY(24px); }
-@media (prefers-reduced-motion: reduce) {
-  html.js .reveal:not(.is-visible), html.js .reveal-stagger:not(.is-visible) > * { transform: none; }
-  .reveal, .reveal-stagger > * { transition: opacity 200ms ease; transition-delay: 0ms; }
-}
-
-/* Staggered word reveal: hidden only once JS is known to run (html.js set inline in layout). */
-.word-reveal__word {
-  display: inline-block;
-  white-space: pre;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--word-index) * 0.07s);
-}
-html.js .word-reveal:not(.is-visible) .word-reveal__word { opacity: 0; transform: translate3d(0, 20px, 0); }
-@media (prefers-reduced-motion: reduce) {
-  html.js .word-reveal:not(.is-visible) .word-reveal__word { opacity: 1; transform: none; }
-  .word-reveal__word { transition: none; }
-}
-
-/* Hero screenshot stack: staggered entrance on load. */
-@keyframes stack-in { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
-.stack-in { animation: stack-in 700ms var(--ease-out-expo) both; animation-delay: calc(300ms + var(--i, 0) * 90ms); }
-@media (prefers-reduced-motion: reduce) {
-  @keyframes stack-fade { from { opacity: 0; } }
-  .stack-in { animation-name: stack-fade; animation-duration: 200ms; }
-}
+@keyframes wipe { from { clip-path: inset(100% 0 0 0); } }
+@keyframes rise { from { translate: 0 3%; scale: 1.07; } to { translate: 0 -3%; scale: 1.07; } }
 
 /* Gallery dialog: fade + slight scale on open and close, CSS only (@starting-style). Reduced motion = fade only. */
 .gallery-dialog {
@@ -66,11 +52,11 @@ html.js .word-reveal:not(.is-visible) .word-reveal__word { opacity: 0; transform
 .gallery-dialog[open] { opacity: 1; transform: none; }
 @starting-style { .gallery-dialog[open] { opacity: 0; transform: scale(0.96); } }
 .gallery-dialog::backdrop {
-  background: rgb(0 0 0 / 0);
+  background: rgb(20 38 58 / 0);
   transition: background-color 250ms var(--ease-snappy), overlay 250ms allow-discrete, display 250ms allow-discrete;
 }
-.gallery-dialog[open]::backdrop { background: rgb(0 0 0 / 0.82); }
-@starting-style { .gallery-dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
+.gallery-dialog[open]::backdrop { background: rgb(20 38 58 / 0.85); }
+@starting-style { .gallery-dialog[open]::backdrop { background: rgb(20 38 58 / 0); } }
 @media (prefers-reduced-motion: reduce) {
   .gallery-dialog, .gallery-dialog[open] { transform: none; }
   @starting-style { .gallery-dialog[open] { transform: none; } }
