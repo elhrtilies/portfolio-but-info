@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo, MapPin } from "@phosphor-icons/react/ssr";
-import CopyEmail from "@/components/CopyEmail";
-import { Pill, NumberedSection, core, shell } from "@/components/ui";
+import { MapPin } from "@phosphor-icons/react/ssr";
+import ContactPanel from "@/components/ContactPanel";
 import { profile } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -22,32 +21,11 @@ export default function ContactPage() {
           </p>
         </header>
 
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <NumberedSection n={1} title="M'écrire">
-            <div className={shell}>
-              <div className={`p-6 md:p-8 ${core}`}>
-                <CopyEmail email={profile.email} />
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Pill href={`mailto:${profile.email}`} external primary icon={<EnvelopeSimple size={16} />}>Envoyer un e-mail</Pill>
-                  <Pill href={profile.cv} external icon={<DownloadSimple size={16} />}>Télécharger mon CV</Pill>
-                </div>
-              </div>
-            </div>
-          </NumberedSection>
-
-          <NumberedSection n={2} title="Réseaux professionnels">
-            <div className="flex flex-col items-start gap-3">
-              <Pill href={profile.linkedin} external icon={<LinkedinLogo size={16} />}>Mon profil LinkedIn</Pill>
-              <Pill href={profile.github} external icon={<GithubLogo size={16} />}>Mon profil GitHub</Pill>
-            </div>
-            <div className={`mt-8 p-5 text-sm text-muted ${shell}`}>
-              <div className={`flex items-start gap-3 p-4 ${core}`}>
-                <MapPin size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden />
-                <p>Montpellier, Sète et alentours<br />Disponible pour un stage de 8 à 12 semaines dès avril 2027.</p>
-              </div>
-            </div>
-          </NumberedSection>
-        </div>
+        <div className="mt-14"><ContactPanel /></div>
+        <p className="mt-6 flex items-start gap-3 text-muted">
+          <MapPin size={18} className="mt-1 shrink-0 text-accent" aria-hidden />
+          Montpellier, Sète et alentours. {profile.availability}.
+        </p>
       </div>
     </div>
   );

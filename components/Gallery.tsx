@@ -15,7 +15,7 @@ export default function Gallery({ images }: { images: Img[] }) {
 
   return (
     <>
-      <div className={`grid gap-5 ${images.length > 1 ? "md:grid-cols-2" : ""}`}>
+      <div className={`grid items-start gap-5 ${images.length > 1 ? "md:grid-cols-2" : ""}`}>
         {images.map((img, i) => (
           <div key={img.src} className={`${shell} ${i === 0 && images.length > 2 ? "md:col-span-2" : ""}`}>
             <figure className={core}>
@@ -35,7 +35,7 @@ export default function Gallery({ images }: { images: Img[] }) {
         className="gallery-dialog m-auto max-h-[92dvh] max-w-[95vw] overflow-auto rounded-2xl border border-line bg-bg p-0 text-fg">
         {open && (
           <figure>
-            <Image src={open.src} alt={open.alt} width={open.w ?? 1920} height={open.h ?? 1080} className="h-auto max-h-[85dvh] w-auto" />
+            <Image src={open.src} alt={open.alt} width={open.w ?? 1920} height={open.h ?? 1080} className="mx-auto h-auto max-h-[85dvh] w-auto" />
             <figcaption className="flex items-center justify-between gap-4 px-4 py-3 text-sm text-muted">
               <span>{open.caption ?? open.alt}</span>
               <button type="button" onClick={() => dialog.current?.close()} className="grid size-9 shrink-0 place-items-center rounded-full bg-white/5 ring-1 ring-white/10 transition-transform duration-150 ease-snappy hover:text-fg active:scale-[0.94]" aria-label="Fermer">

@@ -9,7 +9,7 @@ export const profile = {
     "J'organise le code pour qu'il se relise et se modifie sans casse : MVC, responsabilités séparées, design patterns quand ils simplifient vraiment. Côté navigateur, je ne charge que le nécessaire. Mon objectif : des applications rapides, sobres et faciles à maintenir.",
   email: "elharouatilies@gmail.com",
   linkedin: "https://www.linkedin.com/in/ili%C3%A8s-el-harouat-1a11a83a0/",
-  github: "https://github.com/ilies346",
+  github: "https://github.com/elhrtilies",
   cv: "/cv-ilies-el-harouat.pdf",
   availability: "Disponible pour un stage de 8 à 12 semaines dès avril 2027",
   facts: [
@@ -17,7 +17,6 @@ export const profile = {
     { icon: "language", text: "Anglais C1" },
     { icon: "car", text: "Permis B, véhiculé" },
   ] as const,
-  heroImage: { src: "/projets/sillage-collection.webp", alt: "Page La collection de Maison Sillage, la boutique de parfums en PHP", w: 1920, h: 1044 },
 };
 
 export const about = {

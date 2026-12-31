@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ilies.vercel.app"),
   title: { default: `${profile.name}, ${profile.title}`, template: `%s | ${profile.name}` },
   description: profile.heroText,
-  openGraph: { type: "website", locale: "fr_FR", images: [profile.heroImage.src] },
+  openGraph: { type: "website", locale: "fr_FR" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

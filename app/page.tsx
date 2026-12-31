@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Car, DownloadSimple, EnvelopeSimple, GithubLogo, LinkedinLogo, MapPin, Translate } from "@phosphor-icons/react/ssr";
+import { ArrowRight, Car, DownloadSimple, MapPin, Translate } from "@phosphor-icons/react/ssr";
 import { about, profile, projects, skills } from "@/data/content";
-import CopyEmail from "@/components/CopyEmail";
 import CaseStudies from "@/components/CaseStudies";
+import ContactPanel from "@/components/ContactPanel";
 import ProjectIndex from "@/components/ProjectIndex";
 import Timeline from "@/components/Timeline";
 import WordReveal from "@/components/WordReveal";
@@ -31,7 +31,7 @@ export default function Home() {
               </span>
               {profile.availability}
             </p>
-            <WordReveal as="h1" text={profile.name} className="mt-6 text-[3.5rem] font-semibold leading-[0.95] tracking-tighter sm:mt-7 sm:text-7xl xl:text-8xl" />
+            <WordReveal as="h1" text={profile.name.replace("El ", "El\u00a0")} className="mt-6 text-[3.5rem] font-semibold leading-[0.95] tracking-tighter sm:mt-7 sm:text-7xl xl:text-8xl" />
             <WordReveal text={profile.title} start={3} className="mt-5 font-display text-xl text-fg/90 md:text-2xl" />
             <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-muted">{profile.heroText}</p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -65,24 +65,25 @@ export default function Home() {
           <CaseStudies />
         </section>
 
-        <section className="pb-28 md:pb-40">
+        <section className="pb-24 pt-8 md:pb-32 md:pt-16">
           <SectionHeader size="md" title="Autres réalisations" />
           <ProjectIndex />
         </section>
 
         <section id="stack" className="scroll-mt-24 border-t border-line pb-28 pt-24 md:pb-36 md:pt-32">
           <SectionHeader title="Stack et savoir-faire" />
-          <div className="reveal-stagger mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((s, i) => (
-              <div key={s.group}>
-                <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-2 text-lg font-medium">{s.group}</h3>
-                <ul className="mt-5 divide-y divide-line border-t border-line text-sm text-fg/80">
-                  {s.items.map((item) => <li key={item} className="py-2.5">{item}</li>)}
-                </ul>
+          <dl className="reveal-stagger mt-12 border-t border-line">
+            {skills.map((s) => (
+              <div key={s.group} className="grid gap-3 border-b border-line py-7 md:grid-cols-[1fr_2fr] md:gap-10 md:py-9">
+                <dt className="font-display text-xl font-medium tracking-tight md:text-2xl">{s.group}</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-6 gap-y-2 text-lg leading-relaxed text-fg/75">
+                    {s.items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         <section id="parcours" className="scroll-mt-24 border-t border-line pb-28 pt-24 md:pb-36 md:pt-32">
@@ -97,22 +98,10 @@ export default function Home() {
         </section>
 
         <section id="contact" className="reveal scroll-mt-24 pb-24 md:pb-32">
-          <div className={shell}>
-            <div className={`relative overflow-hidden px-6 py-14 md:px-12 md:py-20 ${core}`}>
-              <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_20rem_at_90%_0%,rgb(74_222_128/0.12),transparent)]" />
-              <div className="relative">
-                <h2 className="text-4xl font-semibold tracking-tighter md:text-5xl">Un stage à proposer ?</h2>
-                <p className="mt-4 max-w-[48ch] text-muted">{about.nextStep} Je réponds par e-mail ou sur LinkedIn.</p>
-                <div className="mt-10"><CopyEmail email={profile.email} /></div>
-                <div className="mt-10 flex flex-wrap gap-3">
-                  <Pill href={`mailto:${profile.email}`} external icon={<EnvelopeSimple size={16} />}>Écrire un e-mail</Pill>
-                  <Pill href={profile.linkedin} external icon={<LinkedinLogo size={16} />}>LinkedIn</Pill>
-                  <Pill href={profile.github} external icon={<GithubLogo size={16} />}>GitHub</Pill>
-                  <Pill href={profile.cv} external icon={<DownloadSimple size={16} />}>CV</Pill>
-                </div>
-              </div>
-            </div>
-          </div>
+          <ContactPanel>
+            <h2 className="text-4xl font-semibold tracking-tighter md:text-6xl">Un stage à proposer ?</h2>
+            <p className="mb-10 mt-4 max-w-[48ch] text-lg leading-relaxed text-fg/75">{about.nextStep} Je réponds par e-mail ou sur LinkedIn.</p>
+          </ContactPanel>
         </section>
       </div>
     </>
